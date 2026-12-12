@@ -23,6 +23,37 @@ if (!title) {
   process.exit(1);
 }
 
+// Fallback for pages without {{#invoke:Sports table}}: standings written as
+// plain wikitables with a "Record" column (Team row, then "3–0" etc.).
+function parseRecordTables(wikitext) {
+  const lines = wikitext.split('\n');
+  const stages = [];
+  let current = null;
+  const push = () => {
+    if (current && current.teams.length >= 8) stages.push(current);
+    current = null;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const h = line.match(/^==+ *(.*?) *==+$/);
+    if (h) {
+      push();
+      const name = h[1].replace(/\[\[|\]\]/g, '');
+      if (/stage/i.test(name) && !/final|playoff|champion/i.test(name)) current = { section: name, teams: [] };
+      continue;
+    }
+    if (!current) continue;
+    const m = line.match(/^\|\s*(\d+)\s*[–-]\s*(\d+)\s*$/);
+    if (!m) continue;
+    const team = cleanWikiName((lines[i - 1] || '').replace(/^\|\s*/, ''));
+    if (team && !/^\d+\s*[–-]\s*\d+$/.test(team)) {
+      current.teams.push({ team, wins: Number(m[1]), losses: Number(m[2]) });
+    }
+  }
+  push();
+  return stages;
+}
+
 async function main() {
   // Fetch through curl: Node's fetch can fail TLS verification behind
   // system proxies / corporate roots on macOS.
@@ -93,6 +124,8 @@ async function main() {
     }
     stages.push({ section: stageForPos(pos), teams });
   }
+
+  if (!stages.length) stages.push(...parseRecordTables(wikitext));
 
   const result = { title, stages };
   if (out) fs.writeFileSync(out, JSON.stringify(result, null, 2));

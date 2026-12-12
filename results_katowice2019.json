@@ -1,0 +1,175 @@
+{
+  "title": "IEM_Katowice_Major_2019",
+  "stages": [
+    {
+      "section": "New Challengers stage",
+      "teams": [
+        {
+          "team": "NRG Esports",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Renegades",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Team Vitality",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "AVANGAR",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "ENCE eSports",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "G2 Esports",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Cloud9",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Winstrike Team",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "TyLoo",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "ViCi Gaming",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "FURIA Esports",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Fnatic",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Vega Squadron",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Team Spirit",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "Grayhound Gaming",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "New Legends stage",
+      "teams": [
+        {
+          "team": "Astralis",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Team Liquid",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Natus Vincere",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "MIBR",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Renegades",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FaZe Clan",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "ENCE eSports",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Cloud9",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Team Vitality",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "AVANGAR",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "compLexity Gaming",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "G2 Esports",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "HellRaisers",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "BIG",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "NRG Esports",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

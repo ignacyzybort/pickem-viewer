@@ -3,6 +3,16 @@
 // Sources: Wikipedia bracket templates (extracted with fetch_playoffs.js),
 // cross-checked against Inspekt and known champions where possible.
 module.exports = {
+  katowice2019: {
+    qf: ['Astralis', 'MIBR', 'Natus Vincere', 'ENCE'],
+    sf: ['Astralis', 'ENCE'],
+    final: 'Astralis',
+  },
+  berlin2019: {
+    qf: ['Renegades', 'AVANGAR', 'Astralis', 'NRG Esports'],
+    sf: ['AVANGAR', 'Astralis'],
+    final: 'Astralis',
+  },
   stockholm2021: {
     qf: ['Natus Vincere', 'Gambit Esports', 'Heroic', 'G2 Esports'],
     sf: ['Natus Vincere', 'G2 Esports'],

@@ -1,0 +1,175 @@
+{
+  "title": "StarLadder_Major:_Berlin_2019",
+  "stages": [
+    {
+      "section": "New Challengers stage",
+      "teams": [
+        {
+          "team": "mousesports",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "North",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "NRG Esports",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "G2 Esports",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "CR4ZY",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Team Vitality",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "DreamEaters",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "AVANGAR",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Grayhound Gaming",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Syman Gaming",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "forZe",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Complexity Gaming",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "FURIA Esports",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "HellRaisers",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "TYLOO",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "INTZ eSports",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "New Legends stage",
+      "teams": [
+        {
+          "team": "ENCE",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "NRG Esports",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Team Vitality",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Astralis",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "AVANGAR",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Natus Vincere",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Team Liquid",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Renegades",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "G2 Esports",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "CR4ZY",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "mousesports",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "FaZe Clan",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "North",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "MIBR",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "DreamEaters",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,8 @@
 // Older Majors (2014-2018) used per-match Pick'Em formats anyway, which this
 // viewer does not score.
 const majors = [
+  { id: 'katowice2019', label: 'IEM Katowice 2019', match: ['katowice', '2019'], results: 'results_katowice2019.json' },
+  { id: 'berlin2019', label: 'StarLadder Berlin 2019', match: ['berlin', '2019'], results: 'results_berlin2019.json' },
   {
     id: 'stockholm2021',
     label: 'PGL Stockholm 2021',
