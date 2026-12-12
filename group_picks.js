@@ -6,7 +6,8 @@
 // A Swiss stage is one group with index "" + slots 1..9, in the order
 // 2x 3-0, 6x advance, 2x 0-3 (CS2, 2024/2025/2026 Majors).
 // The playoffs are 7 single-pick groups, ordered QF x4, SF x2, grand final.
-// For Stockholm 2021 the stage group has 9 slots: 1x 3-0, 7x advance, 1x 0-3.
+// For CS:GO Majors since 2019 (Katowice first) the stage group has 9 slots:
+// 1x 3-0, 7x advance, 1x 0-3.
 //
 // Ordering: lower group IDs are earlier. Steam creates the Swiss stage groups
 // first (Stage 1 < Stage 2 < Stage 3) and the playoff groups after them.
@@ -28,7 +29,7 @@ for (const ev of data.events) {
     if (indexed.length >= 8) {
       // Stage ticket: Steam's "" slot first, then slots 1..n.
       // CS2 (10 slots): 2x 3-0, 6x advance, 2x 0-3.
-      // CS:GO Stockholm 2021 (9 slots): 1x 3-0, 7x advance, 1x 0-3.
+      // CS:GO 2019-2023 (9 slots): 1x 3-0, 7x advance, 1x 0-3.
       const ordered = [...empty, ...indexed].map((p) => p.team);
       const isCsgo = ordered.length === 9;
       stages.push({

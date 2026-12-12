@@ -71,7 +71,7 @@ Only the synthetic sample and public tournament data are committed.
 
 ## Notes
 
-- The CS:GO 2021-style stage format (1x 3-0, 7x advance, 1x 0-3) and the CS2
+- The CS:GO stage format used since Katowice 2019 (1x 3-0, 7x advance, 1x 0-3) and the CS2
   format (2x 3-0, 6x advance, 2x 0-3) are both handled.
 - The board `Score` is the number of completed coin challenges (0-11), not the
   raw count of correct picks.
