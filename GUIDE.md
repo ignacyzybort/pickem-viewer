@@ -45,7 +45,7 @@ switch themes, expand stages.
 Stage standings come from Wikipedia. Fetch the page's standings table:
 
 ```sh
-node fetch_results.js PGL_Major_Singapore_2026 results_singapore2026.json
+node fetch_results.js PGL_Major_Singapore_2026 data/results/results_singapore2026.json
 ```
 
 Then add an entry to the registry in `majors.js` (city + year tokens, results
@@ -65,10 +65,10 @@ Valve's tournament layout gives the official group → stage mapping and the
 (<https://steamcommunity.com/dev/apikey>):
 
 ```sh
-curl "https://api.steampowered.com/ICSGOTournaments_730/GetTournamentLayout/v1/?key=KEY&event=27" -o layout_27.json
+curl "https://api.steampowered.com/ICSGOTournaments_730/GetTournamentLayout/v1/?key=KEY&event=27" -o data/layouts/layout_27.json
 ```
 
-Every `layout_<id>.json` in the folder is picked up automatically and matched
+Every `layout_<id>.json` in `data/layouts/` is picked up automatically and matched
 by event name. Only recent events are served by the API.
 
 ## Notes and limits

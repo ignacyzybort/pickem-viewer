@@ -108,8 +108,8 @@ function eventParts(ev) {
 // Saved with GetTournamentLayout/v1?key=...&event=<id>. Only recent events are
 // still served by the API; older Majors fall back to the Wikipedia results.
 const layouts = {};
-for (const f of fs.readdirSync('.').filter((f) => /^layout_\d+\.json$/.test(f))) {
-  const layout = JSON.parse(fs.readFileSync(f, 'utf8')).result;
+for (const f of fs.readdirSync('data/layouts').filter((f) => /^layout_\d+\.json$/.test(f))) {
+  const layout = JSON.parse(fs.readFileSync('data/layouts/' + f, 'utf8')).result;
   if (layout && layout.name) layouts[layout.name] = layout;
 }
 
@@ -172,7 +172,7 @@ const slug = (s) =>
 function findResultsFile(eventName) {
   const major = findMajor(eventName);
   if (major && major.results && fs.existsSync(major.results)) return major.results;
-  const candidate = `results_${slug(eventName)}.json`;
+  const candidate = `data/results/results_${slug(eventName)}.json`;
   return fs.existsSync(candidate) ? candidate : null;
 }
 

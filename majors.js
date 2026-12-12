@@ -9,28 +9,28 @@
 // Older Majors (2014-2018) used per-match Pick'Em formats anyway, which this
 // viewer does not score.
 const majors = [
-  { id: 'katowice2019', label: 'IEM Katowice 2019', match: ['katowice', '2019'], results: 'results_katowice2019.json' },
-  { id: 'berlin2019', label: 'StarLadder Berlin 2019', match: ['berlin', '2019'], results: 'results_berlin2019.json' },
+  { id: 'katowice2019', label: 'IEM Katowice 2019', match: ['katowice', '2019'], results: 'data/results/results_katowice2019.json' },
+  { id: 'berlin2019', label: 'StarLadder Berlin 2019', match: ['berlin', '2019'], results: 'data/results/results_berlin2019.json' },
   {
     id: 'stockholm2021',
     label: 'PGL Stockholm 2021',
     match: ['stockholm', '2021'],
-    results: 'results_PGL_Major_Stockholm_2021.json',
+    results: 'data/results/results_PGL_Major_Stockholm_2021.json',
   },
-  { id: 'antwerp2022', label: 'PGL Antwerp 2022', match: ['antwerp', '2022'], results: 'results_antwerp2022.json' },
-  { id: 'rio2022', label: 'IEM Rio 2022', match: ['rio', '2022'], results: 'results_rio2022.json' },
-  { id: 'paris2023', label: 'BLAST.tv Paris 2023', match: ['paris', '2023'], results: 'results_paris2023.json' },
-  { id: 'copenhagen2024', label: 'PGL Copenhagen 2024', match: ['copenhagen', '2024'], results: 'results_copenhagen2024.json' },
-  { id: 'shanghai2024', label: 'Perfect World Shanghai 2024', match: ['shanghai', '2024'], results: 'results_shanghai2024.json' },
-  { id: 'austin2025', label: 'BLAST.tv Austin 2025', match: ['austin', '2025'], results: 'results_austin2025.json' },
+  { id: 'antwerp2022', label: 'PGL Antwerp 2022', match: ['antwerp', '2022'], results: 'data/results/results_antwerp2022.json' },
+  { id: 'rio2022', label: 'IEM Rio 2022', match: ['rio', '2022'], results: 'data/results/results_rio2022.json' },
+  { id: 'paris2023', label: 'BLAST.tv Paris 2023', match: ['paris', '2023'], results: 'data/results/results_paris2023.json' },
+  { id: 'copenhagen2024', label: 'PGL Copenhagen 2024', match: ['copenhagen', '2024'], results: 'data/results/results_copenhagen2024.json' },
+  { id: 'shanghai2024', label: 'Perfect World Shanghai 2024', match: ['shanghai', '2024'], results: 'data/results/results_shanghai2024.json' },
+  { id: 'austin2025', label: 'BLAST.tv Austin 2025', match: ['austin', '2025'], results: 'data/results/results_austin2025.json' },
   {
     id: 'budapest2025',
     label: 'StarLadder Budapest 2025',
     match: ['budapest', '2025'],
-    results: 'results_StarLadder_Budapest_Major_2025.json',
+    results: 'data/results/results_StarLadder_Budapest_Major_2025.json',
   },
-  { id: 'cologne2026', label: 'IEM Cologne 2026', match: ['cologne', '2026'], results: 'results_IEM_Cologne_Major_2026.json' },
-  { id: 'singapore2026', label: 'PGL Singapore 2026', match: ['singapore', '2026'], results: 'results_singapore2026.json' },
+  { id: 'cologne2026', label: 'IEM Cologne 2026', match: ['cologne', '2026'], results: 'data/results/results_IEM_Cologne_Major_2026.json' },
+  { id: 'singapore2026', label: 'PGL Singapore 2026', match: ['singapore', '2026'], results: 'data/results/results_singapore2026.json' },
 ];
 
 function findMajor(eventName) {
