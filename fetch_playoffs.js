@@ -77,9 +77,13 @@ const rounds = [
 ];
 for (const [prefix, label, nTeams] of rounds) {
   for (let a = 1; a < nTeams; a += 2) {
-    const t1 = cleanName(params[`${prefix}-team${a}`]);
-    const t2 = cleanName(params[`${prefix}-team${a + 1}`]);
+    const raw1 = params[`${prefix}-team${a}`] || '';
+    const raw2 = params[`${prefix}-team${a + 1}`] || '';
+    const t1 = cleanName(raw1);
+    const t2 = cleanName(raw2);
     if (!t1 || !t2) continue;
+    const bold1 = /'{2,3}/.test(raw1);
+    const bold2 = /'{2,3}/.test(raw2);
     let w1 = 0;
     let w2 = 0;
     const score = (v) => {
@@ -102,7 +106,7 @@ for (const [prefix, label, nTeams] of rounds) {
         w2 = a2;
       }
     }
-    const winner = w1 > w2 ? t1 : w2 > w1 ? t2 : '?';
+    const winner = bold1 && !bold2 ? t1 : bold2 && !bold1 ? t2 : w1 > w2 ? t1 : w2 > w1 ? t2 : '?';
     console.log(`${label}: ${t1} vs ${t2} -> ${winner} (maps ${w1}-${w2})`);
   }
 }

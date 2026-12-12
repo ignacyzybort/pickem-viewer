@@ -17,7 +17,10 @@ const majors = [
   },
   { id: 'antwerp2022', label: 'PGL Antwerp 2022', match: ['antwerp', '2022'], results: 'results_antwerp2022.json' },
   { id: 'rio2022', label: 'IEM Rio 2022', match: ['rio', '2022'], results: 'results_rio2022.json' },
+  { id: 'paris2023', label: 'BLAST.tv Paris 2023', match: ['paris', '2023'], results: 'results_paris2023.json' },
+  { id: 'copenhagen2024', label: 'PGL Copenhagen 2024', match: ['copenhagen', '2024'], results: 'results_copenhagen2024.json' },
   { id: 'shanghai2024', label: 'Perfect World Shanghai 2024', match: ['shanghai', '2024'], results: 'results_shanghai2024.json' },
+  { id: 'austin2025', label: 'BLAST.tv Austin 2025', match: ['austin', '2025'], results: 'results_austin2025.json' },
   {
     id: 'budapest2025',
     label: 'StarLadder Budapest 2025',

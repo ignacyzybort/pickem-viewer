@@ -1,0 +1,175 @@
+{
+  "title": "Blast_Paris_Major_2023",
+  "stages": [
+    {
+      "section": "Challengers Stage",
+      "teams": [
+        {
+          "team": "G2",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "ENCE",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Apeks",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FaZe Clan",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Monte",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "GamerLegion",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Team Liquid",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Grayhound Gaming",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "paiN Gaming",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "FORZE",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "OG",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "The MongolZ",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Complexity Gaming",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Fluxo",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "MZ",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Legends Stage",
+      "teams": [
+        {
+          "team": "Heroic",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Vitality",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Team Liquid",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Monte",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "GamerLegion",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Apeks",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Into The Breach",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Faze Clan",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Navi",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Fnatic",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Ninjas In Pyjamas",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "ENCE",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "G2 Esports",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Bad News Eagles",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "9INE",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "FE",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

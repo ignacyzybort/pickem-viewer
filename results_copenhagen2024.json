@@ -1,0 +1,175 @@
+{
+  "title": "PGL_Major_Copenhagen_2024",
+  "stages": [
+    {
+      "section": "Opening stage",
+      "teams": [
+        {
+          "team": "HEROIC",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Cloud9",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Eternal Fire",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "ECSTATIC",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "paiN",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Imperial",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "TheMongolz",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FURIA",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "SAW",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Legacy",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "GamerLegion",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "LV",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "ENCE",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Apeks",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "AMKAL",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "KOI",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Elimination stage",
+      "teams": [
+        {
+          "team": "Spirit",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "MOUZ",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Eternal Fire",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Cloud9",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Vitality",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Natus Vincere",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "G2",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FaZe",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Complexity",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Virtus.pro",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "paiN",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Imperial",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "ECSTATIC",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "HEROIC",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "TheMongolz",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "FUR",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

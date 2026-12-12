@@ -1,0 +1,260 @@
+{
+  "title": "Blast_Austin_Major_2025",
+  "stages": [
+    {
+      "section": "Stage 1",
+      "teams": [
+        {
+          "team": "B8",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "HEROIC",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "BetBoom",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "OG",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Nemiga",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Lynn Vision",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "LEG",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "TYLOO",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FlyQuest",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "NRG",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Wildcard",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Imperial",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Chinggis Warriors",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Complexity",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Metizport",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "Fluxo",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 2",
+      "teams": [
+        {
+          "team": "Legacy",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Virtus.pro",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "paiN",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "3DMAX",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FURIA",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FaZe",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Nemiga",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "LV",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "B8",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "MIBR",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "HEROIC",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "TYLOO",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "M80",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Falcons",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "BetBoom",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "OG",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 3",
+      "teams": [
+        {
+          "team": "Spirit",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "FURIA",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "FAZE",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Natus Vincere",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Vitality",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "The MongolZ",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "paiN",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "MOUZ",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Virtus.pro",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Legacy",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "G2",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Aurora",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "3DMAX",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Lynn Vision",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Nemiga",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "Liquid",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

@@ -20,10 +20,26 @@ module.exports = {
     sf: ['Outsiders', 'Heroic'],
     final: 'Outsiders',
   },
+  paris2023: {
+    qf: ['Heroic', 'GamerLegion', 'Apeks', 'Vitality'],
+    sf: ['GamerLegion', 'Vitality'],
+    final: 'Vitality',
+  },
+  copenhagen2024: {
+    // SF2 bracket scores contradict the final; final teams (FaZe vs NAVI) used.
+    qf: ['FaZe Clan', 'Vitality', 'Natus Vincere', 'G2 Esports'],
+    sf: ['FaZe Clan', 'Natus Vincere'],
+    final: 'Natus Vincere',
+  },
   shanghai2024: {
     qf: ['MOUZ', 'Team Spirit', 'G2 Esports', 'Vitality'],
     sf: ['Team Spirit', 'FaZe Clan'],
     final: 'Team Spirit',
+  },
+  austin2025: {
+    qf: ['MOUZ', 'Vitality', 'The MongolZ', 'FURIA'],
+    sf: ['Vitality', 'The MongolZ'],
+    final: 'Vitality',
   },
   budapest2025: {
     qf: ['Team Spirit', 'Vitality', 'FaZe Clan', 'Natus Vincere'],
