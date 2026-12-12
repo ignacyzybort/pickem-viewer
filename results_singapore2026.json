@@ -1,0 +1,260 @@
+{
+  "title": "PGL_Major_Singapore_2026",
+  "stages": [
+    {
+      "section": "Stage 1",
+      "teams": [
+        {
+          "team": "FlyQuest",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Liquid",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Eternal Fire",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "PVISION",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Imperial",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "LV",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "100 Thieves",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "M80",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Wildcard",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "HEROIC",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "9z",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "FaZe",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Chinggis Warriors",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "DENDELE",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "GOSH",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 2",
+      "teams": [
+        {
+          "team": "FUT",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "G2",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "THE ONE",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Astralis",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Nemiga",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "100T",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Natus Vincere",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "The MongolZ",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "MIBR",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "FlyQuest",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Liquid",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "PVISION",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Eternal Fire",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Imperial",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "Lynn Vision",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 3",
+      "teams": [
+        {
+          "team": "FURIA",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "FUT",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "G2",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Vitality",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "THE ONE",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "NAVI",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Spirit",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "MOUZ",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Legacy",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Aurora",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Falcons",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Nemiga",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "BB Team",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Astralis",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "100 Thieves",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

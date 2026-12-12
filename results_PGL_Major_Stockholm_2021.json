@@ -1,0 +1,90 @@
+{
+  "title": "PGL_Major_Stockholm_2021",
+  "stages": [
+    {
+      "section": "New Challengers Stage",
+      "teams": [
+        {
+          "team": "FaZe Clan",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Copenhagen Flames",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "ENCE",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Entropiq",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Virtus.pro",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Heroic",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Astralis",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "MOUZ",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "BIG",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Team Spirit",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Movistar Riders",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "paiN Gaming",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Renegades",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "TYLOO",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "GODSENT",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "SHA",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

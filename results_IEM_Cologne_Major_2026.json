@@ -1,0 +1,260 @@
+{
+  "title": "IEM_Cologne_Major_2026",
+  "stages": [
+    {
+      "section": "Stage 1",
+      "teams": [
+        {
+          "team": "B8",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "BBT",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "GL",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "M80",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "MIBR",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "TYL",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "BIG",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FQ",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "TL",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "NRG",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "LV",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "TDU",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "SHK",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "HERO",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "GG",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "SIN",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 2",
+      "teams": [
+        {
+          "team": "FUT",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "TS",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "G2",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "BBT",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "9Z",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "MNT",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "B8",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "LEG",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "TYL",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "BIG",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "PAIN",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "M80",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "MIBR",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "AST",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "FQ",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "GL",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 3",
+      "teams": [
+        {
+          "team": "TS",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "FUR",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "AUR",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "VIT",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FLC",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "BBT",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "9Z",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "G2",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "NAVI",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "FUT",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "TM",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "MOUZ",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "MNT",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "LEG",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "B8",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "PARI",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

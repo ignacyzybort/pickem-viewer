@@ -1,0 +1,260 @@
+{
+  "title": "StarLadder_Budapest_Major_2025",
+  "stages": [
+    {
+      "section": "Stage 1",
+      "teams": [
+        {
+          "team": "M80",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "FQ",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "B8",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FNC",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "NIP",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "PARI",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "IMP",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FAZE",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "NRG",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "FX",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "LEG",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "TH",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "RED",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "GL",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "LV",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "RA",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 2",
+      "teams": [
+        {
+          "team": "NAVI",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "FAZE",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "B8",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "IMP",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "PARI",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "TL",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "PUA",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "3D",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "NIP",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "M80",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "AST",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "FNC",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "AUR",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "TYL",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "MIBR",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "FQ",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Stage 3",
+      "teams": [
+        {
+          "team": "TS",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "FUR",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "MOUZ",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "VIT",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "TM",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FAZE",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "NAVI",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FLC",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "B8",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "G2",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "PUA",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "IMP",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "3D",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "PAIN",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "TL",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "PARI",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

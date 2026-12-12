@@ -1,0 +1,79 @@
+# Check your CS2 Major Pick'Em history
+
+This tool takes a Pick'Em export from Steam and turns it into a browsable page:
+every Major, every stage, every pick marked as correct or wrong, plus your
+playoff bracket and your official board snapshots.
+
+## 1. Get your Pick'Em data from Steam
+
+1. Log in to Steam in a browser.
+2. Open <https://steamcommunity.com/my/gcpd/730/?tab=majors> – your personal
+   Counter-Strike 2 game data, "Pick'Em Challenge" tab.
+3. Save the page: `Cmd+S` on macOS, `Ctrl+S` elsewhere. Choose
+   "Webpage, HTML only" (or "Page source"). You get a `.html` file.
+
+This file contains your stage picks, playoff picks and your personal
+leaderboard rows – nothing else from your account.
+
+## 2. Install Node.js
+
+Node 18 or newer: <https://nodejs.org/> (or `brew install node`).
+
+## 3. Parse the export
+
+```sh
+cd pickem_viewer
+node parse_pickem.js "Dane osobiste.html" pickem.json
+```
+
+Any file name works; quotes are only needed for spaces. The script finds the
+Pick'Em tables by their headers, so English and Polish exports both work.
+It writes `pickem.json` with the events, picks, leaderboard and souvenirs.
+
+## 4. Build the viewer
+
+```sh
+node build_viewer.js pickem.json viewer.html
+open viewer.html
+```
+
+`viewer.html` is self-contained (no server, no assets). Toggle "only misses",
+switch themes, expand stages.
+
+## 5. (Optional) Add results for a Major that is not covered yet
+
+Stage standings come from Wikipedia. Fetch the page's standings table:
+
+```sh
+node fetch_results.js PGL_Major_Singapore_2026 results_singapore2026.json
+```
+
+Then register the event name → file mapping in `resultsFor` at the top of
+`build_viewer.js`. Unmapped Majors still render – their picks just show as
+`?` instead of ✔/✘.
+
+Playoff results (QF/SF/final winners) live in `playoffs.js`; add an entry for
+a new Major there.
+
+## 6. (Optional) Official stage names and points
+
+Valve's tournament layout gives the official group → stage mapping and the
+`points_per_pick` values. You need a Steam Web API key
+(<https://steamcommunity.com/dev/apikey>):
+
+```sh
+curl "https://api.steampowered.com/ICSGOTournaments_730/GetTournamentLayout/v1/?key=KEY&event=27" -o layout_27.json
+```
+
+Every `layout_<id>.json` in the folder is picked up automatically and matched
+by event name. Only recent events are served by the API.
+
+## Notes and limits
+
+- Pick'Em history exists only for Majors you played; older Majors from the
+  CS:GO era may use a different slot layout (Stockholm 2021: 1x 3-0,
+  7x advance, 1x 0-3).
+- The board `Score` is the number of completed coin challenges (0–11), not the
+  raw number of correct picks.
+- The ✔ counts are computed from published results; Valve has no public
+  per-user scoring endpoint.
