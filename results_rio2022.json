@@ -1,0 +1,175 @@
+{
+  "title": "IEM_Rio_Major_2022",
+  "stages": [
+    {
+      "section": "Challengers Stage",
+      "teams": [
+        {
+          "team": "MOUZ",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Bad News Eagles",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Outsiders",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "BIG Clan",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Furia Esports",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Fnatic",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Team Vitality",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Cloud9",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Team GamerLegion",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "OG",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "9z Team",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "GRA",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Evil Geniuses",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "IHC Esports",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "00 Nation",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "Imperial Esports",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Legends Stage",
+      "teams": [
+        {
+          "team": "Cloud9",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Furia Esports",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Heroic",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Outsiders",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Fnatic",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Team Spirit",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "Natus Vincere",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "MOUZ",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "BIG Clan",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Team Liquid",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "ENCE",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "VIT",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Bad News Eagles",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Sprout",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Ninjas in Pyjamas",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "FaZe Clan",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

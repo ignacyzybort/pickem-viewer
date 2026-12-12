@@ -53,6 +53,17 @@ with a Steam Web API key) is in [GUIDE.md](GUIDE.md).
 | `layout_*.json` | Valve tournament layouts (optional, official names/points) |
 | `results_*.json` | Swiss-stage standings per Major |
 
+## Prefetched Majors
+
+Standings and playoff results are already included for:
+Stockholm 2021, Antwerp 2022, Rio 2022, Shanghai 2024, Budapest 2025,
+Cologne 2026 and Singapore 2026. Events are matched by city + year, so
+different Steam name spellings still resolve.
+
+Not covered: 2014-2018 Majors (per-match Pick'Em formats the viewer doesn't
+score) and Majors whose Wikipedia tables are not machine-readable
+(e.g. Katowice/Berlin 2019, Paris 2023, Copenhagen 2024).
+
 ## Data sources
 
 - Stage standings: Wikipedia / Liquipedia

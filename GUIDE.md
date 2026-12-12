@@ -48,12 +48,15 @@ Stage standings come from Wikipedia. Fetch the page's standings table:
 node fetch_results.js PGL_Major_Singapore_2026 results_singapore2026.json
 ```
 
-Then register the event name → file mapping in `resultsFor` at the top of
-`build_viewer.js`. Unmapped Majors still render – their picks just show as
-`?` instead of ✔/✘.
+Then add an entry to the registry in `majors.js` (city + year tokens, results
+file). Playoff winners can be extracted from the bracket template:
 
-Playoff results (QF/SF/final winners) live in `playoffs.js`; add an entry for
-a new Major there.
+```sh
+node fetch_playoffs.js PGL_Major_Singapore_2026
+```
+
+and pasted into `playoffs.js` under the same Major id. Unmapped Majors still
+render – their picks just show as `?` instead of ✔/✘.
 
 ## 6. (Optional) Official stage names and points
 

@@ -1,13 +1,37 @@
-// Shared Major metadata and standings helpers.
+// Registry of Counter-Strike Majors with pre-fetched data.
+//
+// Steam names events differently across exports ("PGL 2021 Stockholm CS:GO
+// Major Championship", "PGL Major Stockholm 2021", ...), so events are
+// matched on lowercase tokens: every token in `match` must appear in the
+// event name.
+//
+// Only Majors whose Wikipedia stage tables are machine-readable are listed.
+// Older Majors (2014-2018) used per-match Pick'Em formats anyway, which this
+// viewer does not score.
+const majors = [
+  {
+    id: 'stockholm2021',
+    label: 'PGL Stockholm 2021',
+    match: ['stockholm', '2021'],
+    results: 'results_PGL_Major_Stockholm_2021.json',
+  },
+  { id: 'antwerp2022', label: 'PGL Antwerp 2022', match: ['antwerp', '2022'], results: 'results_antwerp2022.json' },
+  { id: 'rio2022', label: 'IEM Rio 2022', match: ['rio', '2022'], results: 'results_rio2022.json' },
+  { id: 'shanghai2024', label: 'Perfect World Shanghai 2024', match: ['shanghai', '2024'], results: 'results_shanghai2024.json' },
+  {
+    id: 'budapest2025',
+    label: 'StarLadder Budapest 2025',
+    match: ['budapest', '2025'],
+    results: 'results_StarLadder_Budapest_Major_2025.json',
+  },
+  { id: 'cologne2026', label: 'IEM Cologne 2026', match: ['cologne', '2026'], results: 'results_IEM_Cologne_Major_2026.json' },
+  { id: 'singapore2026', label: 'PGL Singapore 2026', match: ['singapore', '2026'], results: 'results_singapore2026.json' },
+];
 
-// Event name -> file with Swiss-stage standings (fetched from Wikipedia by
-// fetch_results.js). Unmapped events still render, just without ✔/✘ marks.
-const resultsFor = {
-  'PGL Singapore 2026 CS2 Major Championship': 'results_singapore2026.json',
-  'IEM Cologne 2026 CS2 Major Championship': 'results_IEM_Cologne_Major_2026.json',
-  'StarLadder Budapest 2025 CS2 Major Championship': 'results_StarLadder_Budapest_Major_2025.json',
-  'PGL 2021 Stockholm CS:GO Major Championship': 'results_PGL_Major_Stockholm_2021.json',
-};
+function findMajor(eventName) {
+  const haystack = String(eventName).toLowerCase();
+  return majors.find((m) => m.match.every((t) => haystack.includes(t))) || null;
+}
 
 // Turn one stage's final standings into the Pick'Em answer buckets:
 // 3-0 teams, 3-1/3-2 teams ("advance") and 0-3 teams.
@@ -18,4 +42,4 @@ function bucketsOfStage(stage) {
   return { threeZero, advance, zeroThree };
 }
 
-module.exports = { resultsFor, bucketsOfStage };
+module.exports = { majors, findMajor, bucketsOfStage };

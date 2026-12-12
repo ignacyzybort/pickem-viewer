@@ -1,0 +1,175 @@
+{
+  "title": "Perfect_World_Shanghai_Major_2024",
+  "stages": [
+    {
+      "section": "Opening stage",
+      "teams": [
+        {
+          "team": "TM",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Liquid",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "GamerLegion",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "FURIA",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "paiN",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Wildcard",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "BIG",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "MIBR",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FlyQuest",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Passion UA",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Complexity",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Virtus.pro",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Cloud9",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Rare Atom",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Imperial",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "fnatic",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    },
+    {
+      "section": "Elimination stage",
+      "teams": [
+        {
+          "team": "The MongolZ",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "Vitality",
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "team": "G2",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Spirit",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "Liquid",
+          "wins": 3,
+          "losses": 1
+        },
+        {
+          "team": "HEROIC",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FaZe",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "MOUZ",
+          "wins": 3,
+          "losses": 2
+        },
+        {
+          "team": "FURIA",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "MIBR",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "Natus Vincere",
+          "wins": 2,
+          "losses": 3
+        },
+        {
+          "team": "GamerLegion",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "3DMAX",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "paiN",
+          "wins": 1,
+          "losses": 3
+        },
+        {
+          "team": "Wildcard",
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "team": "BIG",
+          "wins": 0,
+          "losses": 3
+        }
+      ]
+    }
+  ]
+}

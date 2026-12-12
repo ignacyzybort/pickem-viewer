@@ -9,7 +9,7 @@
 //
 // Usage: node make_sample.js [pickem.json] [pickem.sample.json]
 const fs = require('fs');
-const { resultsFor, bucketsOfStage } = require('./majors');
+const { findMajor, bucketsOfStage } = require('./majors');
 const playoffs = require('./playoffs');
 
 const data = JSON.parse(fs.readFileSync(process.argv[2] || 'pickem.json', 'utf8'));
@@ -50,9 +50,10 @@ function takeUnique(pool, n, used) {
 }
 
 const events = data.events.map((ev) => {
-  const resultsFile = resultsFor[ev.event];
+  const major = findMajor(ev.event);
+  const resultsFile = major ? major.results : null;
   const results = resultsFile ? JSON.parse(fs.readFileSync(resultsFile, 'utf8')) : null;
-  const po = playoffs[ev.event] || {};
+  const po = (major && playoffs[major.id]) || {};
 
   const stageGroups = ev.groups.filter((g) => g.picks.length >= 8).sort((a, b) => a.groupId - b.groupId);
   const playoffGroups = ev.groups.filter((g) => g.picks.length === 1).sort((a, b) => a.groupId - b.groupId);

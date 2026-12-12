@@ -11,7 +11,7 @@
 // Usage: node build_viewer.js [pickem.json] [viewer.html]
 const fs = require('fs');
 const playoffs = require('./playoffs');
-const { resultsFor, bucketsOfStage } = require('./majors');
+const { findMajor, bucketsOfStage } = require('./majors');
 
 const pickemFile = process.argv[2] || 'pickem.json';
 const outFile = process.argv[3] || 'viewer.html';
@@ -170,7 +170,8 @@ const slug = (s) =>
     .replace(/^_+|_+$/g, '');
 
 function findResultsFile(eventName) {
-  if (resultsFor[eventName] && fs.existsSync(resultsFor[eventName])) return resultsFor[eventName];
+  const major = findMajor(eventName);
+  if (major && major.results && fs.existsSync(major.results)) return major.results;
   const candidate = `results_${slug(eventName)}.json`;
   return fs.existsSync(candidate) ? candidate : null;
 }
@@ -195,7 +196,7 @@ for (const ev of data.events) {
   const resultsFile = findResultsFile(ev.event);
   const results = resultsFile ? JSON.parse(fs.readFileSync(resultsFile, 'utf8')) : null;
   const { stageGroups, playoffGroups } = eventParts(ev);
-  const po = playoffs[ev.event] || {};
+  const po = playoffs[(findMajor(ev.event) || {}).id] || {};
   const layout = layouts[ev.event] || null;
 
   // stages
