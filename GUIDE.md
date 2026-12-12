@@ -9,20 +9,33 @@ playoff bracket and your official board snapshots.
 1. Log in to Steam in a browser.
 2. Open <https://steamcommunity.com/my/gcpd/730/?tab=majors> – your personal
    Counter-Strike 2 game data, "Pick'Em Challenge" tab.
-3. Save the page: `Cmd+S` on macOS, `Ctrl+S` elsewhere. Choose
+3. Save the page: `Cmd+S` on macOS, `Ctrl+S` on Windows/Linux. Choose
    "Webpage, HTML only" (or "Page source"). You get a `.html` file.
+
+On Windows the browser may rename the file because `:` is not allowed in file
+names (e.g. `Społeczność Steam _ Counter-Strike 2 _ Dane osobiste.html`) –
+use whatever name it actually saved, in quotes.
 
 This file contains your stage picks, playoff picks and your personal
 leaderboard rows – nothing else from your account.
 
 ## 2. Install Node.js
 
-Node 18 or newer: <https://nodejs.org/> (or `brew install node`).
+Node 18 or newer: <https://nodejs.org/> (or `brew install node` on macOS,
+`winget install OpenJS.NodeJS.LTS` on Windows).
 
 ## 3. Parse the export
 
+Open PowerShell (or Terminal) in the project folder – on Windows, Shift +
+right-click inside the folder → "Open PowerShell window here", or:
+
+```powershell
+cd "$HOME\Downloads\pickem-viewer-main"
+```
+
+Then:
+
 ```sh
-cd pickem_viewer
 node parse_pickem.js "Dane osobiste.html" pickem.json
 ```
 
@@ -34,8 +47,13 @@ It writes `pickem.json` with the events, picks, leaderboard and souvenirs.
 
 ```sh
 node build_viewer.js pickem.json viewer.html
-open viewer.html
 ```
+
+Then open `viewer.html` – double-click it in Explorer, or:
+
+- Windows: `start viewer.html`
+- macOS: `open viewer.html`
+- Linux: `xdg-open viewer.html`
 
 `viewer.html` is self-contained (no server, no assets). Toggle "only misses",
 switch themes, expand stages.
