@@ -1,0 +1,10 @@
+#!/bin/zsh
+# Pick'Em Viewer launcher: opens the drag-and-drop UI in your browser.
+# Expects to live in <repo>/PickEm.app/Contents/MacOS/.
+REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$REPO" || exit 1
+if ! command -v node >/dev/null 2>&1; then
+  osascript -e "display dialog \"Node.js is required. Install it from https://nodejs.org/ and try again.\" buttons {\"OK\"} with title \"Pick'Em Viewer\""
+  exit 1
+fi
+exec node ui.js "$@"

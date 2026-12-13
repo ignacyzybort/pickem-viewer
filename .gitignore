@@ -8,3 +8,6 @@ page_*.json
 
 # macOS
 .DS_Store
+
+#Packagingoutput
+dist/

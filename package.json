@@ -1,0 +1,16 @@
+{
+  "name": "pickem-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browse your CS2 Major Pick'Em history from a Steam personal-data export",
+  "bin": "ui.js",
+  "scripts": {
+    "start": "node ui.js",
+    "view": "node pickem.js"
+  },
+  "pkg": {
+    "assets": ["data/**/*"],
+    "targets": ["node22-win-x64"],
+    "outputPath": "dist"
+  }
+}

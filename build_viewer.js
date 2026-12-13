@@ -10,12 +10,14 @@
 //
 // Usage: node build_viewer.js [pickem.json] [viewer.html]
 const fs = require('fs');
+const path = require('path');
 const playoffs = require('./playoffs');
 const { findMajor, bucketsOfStage, slug } = require('./majors');
 
-const pickemFile = process.argv[2] || 'pickem.json';
-const outFile = process.argv[3] || 'viewer.html';
-const data = JSON.parse(fs.readFileSync(pickemFile, 'utf8'));
+// Root of the bundled files (repo folder, or the snapshot when packaged).
+const BASE = __dirname;
+
+function renderViewer(data) {
 
 // --- team name normalisation -------------------------------------------
 // Aliases map abbreviations (mostly Wikipedia's) to canonical names.
@@ -108,9 +110,12 @@ function eventParts(ev) {
 // Saved with GetTournamentLayout/v1?key=...&event=<id>. Only recent events are
 // still served by the API; older Majors fall back to the Wikipedia results.
 const layouts = {};
-for (const f of fs.readdirSync('data/layouts').filter((f) => /^layout_\d+\.json$/.test(f))) {
-  const layout = JSON.parse(fs.readFileSync('data/layouts/' + f, 'utf8')).result;
-  if (layout && layout.name) layouts[layout.name] = layout;
+const layoutDir = path.join(BASE, 'data/layouts');
+if (fs.existsSync(layoutDir)) {
+  for (const f of fs.readdirSync(layoutDir).filter((f) => /^layout_\d+\.json$/.test(f))) {
+    const layout = JSON.parse(fs.readFileSync(path.join(layoutDir, f), 'utf8')).result;
+    if (layout && layout.name) layouts[layout.name] = layout;
+  }
 }
 
 function layoutGroupFor(layout, groupId) {
@@ -166,8 +171,9 @@ const rowClass = (s) => (s === 'hit' ? 'hit' : s === 'miss' || s === 'wasted' ? 
 
 function findResultsFile(eventName) {
   const major = findMajor(eventName);
-  if (major && major.results && fs.existsSync(major.results)) return major.results;
-  const candidate = `data/results/results_${slug(eventName)}.json`;
+  const registered = major && major.results ? path.join(BASE, major.results) : null;
+  if (registered && fs.existsSync(registered)) return registered;
+  const candidate = path.join(BASE, `data/results/results_${slug(eventName)}.json`);
   return fs.existsSync(candidate) ? candidate : null;
 }
 
@@ -176,7 +182,7 @@ function findResultsFile(eventName) {
 function playoffFor(eventName) {
   const major = findMajor(eventName);
   if (major && playoffs[major.id]) return playoffs[major.id];
-  const file = `data/playoffs/playoffs_${slug(eventName)}.json`;
+  const file = path.join(BASE, `data/playoffs/playoffs_${slug(eventName)}.json`);
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   return {};
 }
@@ -600,6 +606,15 @@ open viewer.html</pre></li>
 </body>
 </html>`;
 
-fs.writeFileSync(outFile, html);
-console.log(`wrote ${outFile}`);
-console.log(`picks: ${global.hit} hit, ${global.miss} miss, ${global.pending} pending`);
+  return html;
+}
+
+if (require.main === module) {
+  const pickemFile = process.argv[2] || 'pickem.json';
+  const outFile = process.argv[3] || 'viewer.html';
+  const html = renderViewer(JSON.parse(fs.readFileSync(pickemFile, 'utf8')));
+  fs.writeFileSync(outFile, html);
+  console.log(`wrote ${outFile}`);
+}
+
+module.exports = { renderViewer };

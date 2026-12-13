@@ -7,9 +7,23 @@ const fs = require('fs');
 const path = require('path');
 const { prepare, buildViewer, openUrl } = require('./lib/pipeline');
 
-const root = __dirname;
-process.chdir(root);
+const root = process.cwd();
 const noOpen = process.argv.includes('--no-open');
+const check = process.argv.includes('--check');
+if (check) {
+  // smoke test for packaged builds: verifies the bundled data is readable
+  const path = require('path');
+  const { renderViewer } = require('./build_viewer');
+  const { majors } = require('./majors');
+  const missing = majors.filter((m) => !fs.existsSync(path.join(__dirname, m.results)));
+  const html = renderViewer({ events: [], leaderboard: [], souvenirs: [] });
+  if (missing.length) {
+    console.error(`self-check failed, missing data: ${missing.map((m) => m.id).join(', ')}`);
+    process.exit(1);
+  }
+  console.log(`pickem-viewer self-check ok (${majors.length} Majors bundled, ${html.length} bytes rendered)`);
+  process.exit(0);
+}
 
 const page = `<!DOCTYPE html>
 <html lang="en">

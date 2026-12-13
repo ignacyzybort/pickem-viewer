@@ -19,10 +19,9 @@ let explicit = args.find((a) => !a.startsWith('--'));
 const refresh = args.includes('--refresh');
 const noOpen = args.includes('--no-open');
 
-// Resolve the export path before switching to the repository root.
+// Resolve the export path before anything changes the working directory.
 if (explicit) explicit = path.resolve(explicit);
 const startDir = process.cwd();
-process.chdir(__dirname);
 
 function findExport() {
   const dirs = [path.join(os.homedir(), 'Downloads'), startDir];

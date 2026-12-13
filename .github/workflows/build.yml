@@ -1,0 +1,25 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Package the app into a single .exe
+        run: |
+          npm install -g @yao-pkg/pkg
+          pkg . --targets node22-win-x64 --output dist/pickem-viewer.exe
+      - name: Smoke test the .exe (verifies the bundled Major data)
+        run: dist\pickem-viewer.exe --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pickem-viewer-windows
+          path: dist/pickem-viewer.exe
