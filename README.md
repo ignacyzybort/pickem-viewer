@@ -6,8 +6,9 @@ board snapshots and souvenirs.
 
 ## Features
 
-- Every Major gets its own visual identity: accent colors, emblem monogram,
-  organizer tag and year watermark
+- Every Major gets its own identity kit: accent colors, emblem silhouette
+  (hex, diamond, shield...), header pattern, coin medallion
+  (bronze/silver/gold/diamond when known), organizer tag and year watermark
 - Self-contained HTML output: dark/light theme, "only misses" filter,
   animated stage bars, playoff brackets and board-score sparklines
 - Scores picks against real Major standings: 3-0, advance (only 3-1/3-2 count),

@@ -199,21 +199,26 @@ function renderViewer(data) {
   }
 
   // --- per-Major visual identity -------------------------------------------
-  // Each Major gets its own accent pair, organizer tag and emblem monogram.
+  // Each Major gets a full identity kit: accent pair, organizer tag, emblem
+  // monogram, emblem silhouette and a header pattern - like each Major's own
+  // coin and viewer pass. Coin metal follows the coin tier when it is known.
   const THEMES = {
-    katowice2019: { accent: '#f97316', accent2: '#facc15', org: 'IEM', mark: 'KTW' },
-    berlin2019: { accent: '#8b5cf6', accent2: '#22d3ee', org: 'StarLadder', mark: 'BER' },
-    stockholm2021: { accent: '#f59e0b', accent2: '#60a5fa', org: 'PGL', mark: 'STO' },
-    antwerp2022: { accent: '#fb923c', accent2: '#f43f5e', org: 'PGL', mark: 'ANT' },
-    rio2022: { accent: '#22c55e', accent2: '#facc15', org: 'IEM', mark: 'RIO' },
-    paris2023: { accent: '#60a5fa', accent2: '#f472b6', org: 'BLAST', mark: 'PAR' },
-    copenhagen2024: { accent: '#ef4444', accent2: '#fb923c', org: 'PGL', mark: 'CPH' },
-    shanghai2024: { accent: '#dc2626', accent2: '#f59e0b', org: 'Perfect World', mark: 'SHA' },
-    austin2025: { accent: '#f59e0b', accent2: '#a78bfa', org: 'BLAST', mark: 'AUS' },
-    budapest2025: { accent: '#a855f7', accent2: '#22d3ee', org: 'StarLadder', mark: 'BUD' },
-    cologne2026: { accent: '#38bdf8', accent2: '#4ade80', org: 'IEM', mark: 'CGN' },
-    singapore2026: { accent: '#22d3ee', accent2: '#fb7185', org: 'PGL', mark: 'SGP' },
+    katowice2019: { accent: '#f97316', accent2: '#facc15', org: 'IEM', mark: 'KTW', shape: 'hex', pattern: 'chevrons' },
+    berlin2019: { accent: '#8b5cf6', accent2: '#22d3ee', org: 'StarLadder', mark: 'BER', shape: 'diamond', pattern: 'dots' },
+    stockholm2021: { accent: '#f59e0b', accent2: '#60a5fa', org: 'PGL', mark: 'STO', shape: 'shield', pattern: 'rings' },
+    antwerp2022: { accent: '#fb923c', accent2: '#f43f5e', org: 'PGL', mark: 'ANT', shape: 'octagon', pattern: 'stripes' },
+    rio2022: { accent: '#22c55e', accent2: '#facc15', org: 'IEM', mark: 'RIO', shape: 'hex', pattern: 'scan' },
+    paris2023: { accent: '#60a5fa', accent2: '#f472b6', org: 'BLAST', mark: 'PAR', shape: 'circle', pattern: 'grid' },
+    copenhagen2024: { accent: '#ef4444', accent2: '#fb923c', org: 'PGL', mark: 'CPH', shape: 'diamond', pattern: 'scan' },
+    shanghai2024: { accent: '#dc2626', accent2: '#f59e0b', org: 'Perfect World', mark: 'SHA', shape: 'octagon', pattern: 'rings' },
+    austin2025: { accent: '#f59e0b', accent2: '#a78bfa', org: 'BLAST', mark: 'AUS', shape: 'squircle', pattern: 'chevrons' },
+    budapest2025: { accent: '#a855f7', accent2: '#22d3ee', org: 'StarLadder', mark: 'BUD', shape: 'shield', pattern: 'dots' },
+    cologne2026: { accent: '#38bdf8', accent2: '#4ade80', org: 'IEM', mark: 'CGN', shape: 'hex', pattern: 'grid' },
+    singapore2026: { accent: '#22d3ee', accent2: '#fb7185', org: 'PGL', mark: 'SGP', shape: 'circle', pattern: 'stripes' },
   };
+
+  const SHAPES = ['circle', 'hex', 'diamond', 'octagon', 'shield', 'squircle'];
+  const PATTERNS = ['grid', 'stripes', 'dots', 'rings', 'chevrons', 'scan'];
 
   function hashHue(s) {
     let h = 0;
@@ -232,7 +237,19 @@ function renderViewer(data) {
       accent2: `hsl(${(h + 45) % 360} 75% 62%)`,
       org: '',
       mark: year ? year.slice(2) : '??',
+      shape: SHAPES[h % SHAPES.length],
+      pattern: PATTERNS[Math.floor(h / 7) % PATTERNS.length],
     };
+  }
+
+  // Coin tier from completed challenges (Valve: silver at 4, gold at 8,
+  // diamond at 11; bronze once activated).
+  function coinTierFor(score) {
+    if (score === null || score === undefined) return null;
+    if (score >= 11) return 'diamond';
+    if (score >= 8) return 'gold';
+    if (score >= 4) return 'silver';
+    return 'bronze';
   }
 
   // Small SVG line chart for the board progression.
@@ -446,11 +463,15 @@ function renderViewer(data) {
     const majorId = `major-${slug(ev.event)}`;
     const year = (ev.event.match(/20\d\d/) || [''])[0];
     const navLabel = (findMajor(ev.event) || {}).label || ev.event.replace(/ (CS2|CS:GO|Major|Championship)/g, '');
-    navItems.push({ id: majorId, label: navLabel, color: theme.accent });
+    const shape = theme.shape || 'circle';
+    const pattern = theme.pattern || 'grid';
+    // board is sorted oldest -> newest; its last value is the final challenge count
+    const coinTier = board.length ? coinTierFor(board[board.length - 1].score) : null;
+    navItems.push({ id: majorId, label: navLabel, color: theme.accent, shape });
 
-    majorSections.push(`<section class="major" id="${majorId}" style="--accent:${theme.accent};--accent2:${theme.accent2}">
+    majorSections.push(`<section class="major pat-${pattern}" id="${majorId}" style="--accent:${theme.accent};--accent2:${theme.accent2}">
       <header class="major-head">
-        <div class="emblem">${htmlEscape(theme.mark)}</div>
+        <div class="emblem shape-${shape} ${coinTier ? `coin-${coinTier}` : ''}"><span class="emblem-inner shape-${shape}">${htmlEscape(theme.mark)}</span></div>
         <div class="major-title">
           <h2>${htmlEscape(ev.event)}</h2>
           <div class="major-meta">
@@ -458,6 +479,7 @@ function renderViewer(data) {
             ${year ? `<span>${year}</span><span class="sep">/</span>` : ''}
             <span>${stageData.length} Swiss stage${stageData.length === 1 ? '' : 's'}</span>
             ${poData.length ? `<span class="sep">/</span><span>${poData.length} playoff picks</span>` : ''}
+            ${coinTier ? `<span class="sep">/</span><span class="coin-tag">${coinTier} coin</span>` : ''}
           </div>
         </div>
         <div class="major-stats">
@@ -491,7 +513,7 @@ function renderViewer(data) {
   const souvenirSection = data.souvenirs.length
     ? `<section class="major plain">
         <header class="major-head">
-          <div class="emblem">◆</div>
+          <div class="emblem shape-circle"><span class="emblem-inner shape-circle">◆</span></div>
           <div class="major-title">
             <h2>Souvenir packages</h2>
             <div class="major-meta"><span>${data.souvenirs.length} items</span><span class="sep">/</span><span>from your inventory history</span></div>
@@ -503,7 +525,7 @@ function renderViewer(data) {
 
   const nav = navItems.length
     ? `<nav class="jump-nav" aria-label="Majors">${navItems
-        .map((n) => `<a href="#${n.id}" style="--c:${n.color}"><span class="swatch"></span>${htmlEscape(n.label)}</a>`)
+        .map((n) => `<a href="#${n.id}" style="--c:${n.color}"><span class="swatch shape-${n.shape}"></span>${htmlEscape(n.label)}</a>`)
         .join('')}</nav>`
     : '';
 
@@ -622,7 +644,7 @@ function renderViewer(data) {
     font-size: 12.5px; transition: border-color .15s, transform .15s;
   }
   .jump-nav a:hover { border-color: var(--c); transform: translateY(-1px); }
-  .jump-nav .swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .jump-nav .swatch { width: 9px; height: 9px; flex: none; background: var(--c); clip-path: var(--emblem-shape, circle(50%)); box-shadow: 0 0 8px var(--c); }
   main { max-width: 1080px; margin: 0 auto; }
   .major {
     position: relative; background: var(--panel); border: 1px solid var(--border);
@@ -633,16 +655,47 @@ function renderViewer(data) {
   .major::before { content: ''; display: block; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   .major-head { position: relative; display: flex; align-items: center; gap: 16px; padding: 22px 26px 8px; flex-wrap: wrap; }
-  .emblem {
-    flex: none; width: 52px; height: 52px; border-radius: 14px;
-    display: grid; place-items: center; font-weight: 800; font-size: 13px;
-    letter-spacing: .08em; color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
-    box-shadow: 0 0 30px -10px var(--accent);
-    transition: transform .2s, box-shadow .2s;
+  .major-head > * { position: relative; z-index: 1; }
+  /* per-Major header pattern, fading out to the right */
+  .major-head::after {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: var(--pat); background-size: var(--pat-size, auto);
+    opacity: .5;
+    -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(100deg, transparent 4%, #000 55%, transparent 100%);
   }
-  .major:hover .emblem { transform: rotate(-4deg) scale(1.04); }
+  .pat-grid { --pat: linear-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px); --pat-size: 22px 22px; }
+  .pat-stripes { --pat: repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 22%, transparent) 0 2px, transparent 2px 13px); }
+  .pat-dots { --pat: radial-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 1.5px, transparent 1.7px); --pat-size: 16px 16px; }
+  .pat-rings { --pat: repeating-radial-gradient(circle at 6% 120%, transparent 0 13px, color-mix(in srgb, var(--accent) 24%, transparent) 13px 14px); }
+  .pat-chevrons { --pat: repeating-linear-gradient(135deg, transparent 0 13px, color-mix(in srgb, var(--accent) 22%, transparent) 13px 15px), repeating-linear-gradient(45deg, transparent 0 13px, color-mix(in srgb, var(--accent) 22%, transparent) 13px 15px); }
+  .pat-scan { --pat: repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 20%, transparent) 0 1px, transparent 1px 6px); }
+  /* emblem: a per-Major coin medallion - silhouette + metal + monogram */
+  .emblem {
+    flex: none; width: 54px; height: 54px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--coin-a, var(--accent)), var(--coin-b, var(--accent2)));
+    clip-path: var(--emblem-shape, circle(50%));
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 40%, transparent));
+    transition: transform .2s;
+  }
+  .emblem-inner {
+    width: 46px; height: 46px; display: grid; place-items: center;
+    clip-path: var(--emblem-shape, circle(50%));
+    background: color-mix(in srgb, var(--panel) 84%, var(--accent));
+    color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: .08em;
+  }
+  .major:hover .emblem { transform: rotate(-4deg) scale(1.05); }
+  .coin-bronze { --coin-a: #e0a96d; --coin-b: #8a5a2b; }
+  .coin-silver { --coin-a: #eef2f7; --coin-b: #94a1af; }
+  .coin-gold { --coin-a: #ffe9a8; --coin-b: #b8860b; }
+  .coin-diamond { --coin-a: #bdf3fd; --coin-b: #818cf8; }
+  .coin-tag { text-transform: capitalize; color: var(--gold); }
+  .shape-circle { --emblem-shape: circle(50%); }
+  .shape-hex { --emblem-shape: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+  .shape-diamond { --emblem-shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .shape-octagon { --emblem-shape: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+  .shape-shield { --emblem-shape: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+  .shape-squircle { --emblem-shape: inset(0 round 16px); }
   .major-title { min-width: 0; }
   .major-title h2 { margin: 0; font-size: 19px; line-height: 1.25; }
   .major-meta { display: flex; flex-wrap: wrap; gap: 7px; color: var(--dim); font-size: 12.5px; margin-top: 3px; }
@@ -824,7 +877,7 @@ ${majorSections.join('\n')}
 ${souvenirSection}
 <section class="major plain guide">
   <header class="major-head">
-    <div class="emblem">?</div>
+    <div class="emblem shape-circle"><span class="emblem-inner shape-circle">?</span></div>
     <div class="major-title">
       <h2>Use this for your own Pick'Em history</h2>
       <div class="major-meta"><span>one command, or double-click</span></div>
