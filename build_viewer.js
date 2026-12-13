@@ -11,7 +11,7 @@
 // Usage: node build_viewer.js [pickem.json] [viewer.html]
 const fs = require('fs');
 const playoffs = require('./playoffs');
-const { findMajor, bucketsOfStage } = require('./majors');
+const { findMajor, bucketsOfStage, slug } = require('./majors');
 
 const pickemFile = process.argv[2] || 'pickem.json';
 const outFile = process.argv[3] || 'viewer.html';
@@ -163,17 +163,22 @@ const htmlEscape = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const icon = { hit: '✔', miss: '✘', wasted: '✘', pending: '…', unknown: '?' };
 const rowClass = (s) => (s === 'hit' ? 'hit' : s === 'miss' || s === 'wasted' ? 'miss' : 'pending');
-const slug = (s) =>
-  String(s)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '');
 
 function findResultsFile(eventName) {
   const major = findMajor(eventName);
   if (major && major.results && fs.existsSync(major.results)) return major.results;
   const candidate = `data/results/results_${slug(eventName)}.json`;
   return fs.existsSync(candidate) ? candidate : null;
+}
+
+// Playoff winners: hand-curated entries in playoffs.js first, then any JSON
+// written by pickem.js auto-fetch (data/playoffs/playoffs_<slug>.json).
+function playoffFor(eventName) {
+  const major = findMajor(eventName);
+  if (major && playoffs[major.id]) return playoffs[major.id];
+  const file = `data/playoffs/playoffs_${slug(eventName)}.json`;
+  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  return {};
 }
 
 function tally(list) {
@@ -196,7 +201,7 @@ for (const ev of data.events) {
   const resultsFile = findResultsFile(ev.event);
   const results = resultsFile ? JSON.parse(fs.readFileSync(resultsFile, 'utf8')) : null;
   const { stageGroups, playoffGroups } = eventParts(ev);
-  const po = playoffs[(findMajor(ev.event) || {}).id] || {};
+  const po = playoffFor(ev.event);
   const layout = layouts[ev.event] || null;
 
   // stages

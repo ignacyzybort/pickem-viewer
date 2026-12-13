@@ -3,5 +3,8 @@ pickem.json
 viewer.html
 
 # Scratch files
-.cache_*.wikitext
+.cache/
 page_*.json
+
+# macOS
+.DS_Store

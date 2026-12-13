@@ -38,6 +38,13 @@ function findMajor(eventName) {
   return majors.find((m) => m.match.every((t) => haystack.includes(t))) || null;
 }
 
+function slug(s) {
+  return String(s)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
 // Turn one stage's final standings into the Pick'Em answer buckets:
 // 3-0 teams, 3-1/3-2 teams ("advance") and 0-3 teams.
 function bucketsOfStage(stage) {
@@ -47,4 +54,4 @@ function bucketsOfStage(stage) {
   return { threeZero, advance, zeroThree };
 }
 
-module.exports = { majors, findMajor, bucketsOfStage };
+module.exports = { majors, findMajor, bucketsOfStage, slug };

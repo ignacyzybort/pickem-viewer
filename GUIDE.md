@@ -33,23 +33,26 @@ right-click inside the folder → "Open PowerShell window here", or:
 cd "$HOME\Downloads\pickem-viewer-main"
 ```
 
-Then:
+Then run everything with one command:
 
 ```sh
-node parse_pickem.js "Dane osobiste.html" pickem.json
+node pickem.js "Dane osobiste.html"
 ```
 
-Any file name works; quotes are only needed for spaces. The script finds the
-Pick'Em tables by their headers, so English and Polish exports both work.
-It writes `pickem.json` with the events, picks, leaderboard and souvenirs.
+Any file name works; quotes are only needed for spaces. If you leave out the
+file, `pickem.js` uses the newest saved Pick'Em page in Downloads. It:
 
-## 4. Build the viewer
+1. finds the Pick'Em tables by their headers (English and Polish exports work),
+2. writes `pickem.json` with the events, picks, leaderboard and souvenirs,
+3. fetches standings + playoff brackets for Majors that are not covered yet
+   (matches the Wikipedia article by team overlap with your own picks),
+4. builds `viewer.html` and opens it.
 
-```sh
-node build_viewer.js pickem.json viewer.html
-```
+Flags: `--refresh` re-fetches results, `--no-open` just builds.
 
-Then open `viewer.html` – double-click it in Explorer, or:
+## 4. Open the viewer
+
+`pickem.js` opens it automatically; otherwise:
 
 - Windows: `start viewer.html`
 - macOS: `open viewer.html`
@@ -57,6 +60,15 @@ Then open `viewer.html` – double-click it in Explorer, or:
 
 `viewer.html` is self-contained (no server, no assets). Toggle "only misses",
 switch themes, expand stages.
+
+## 4b. Manual steps (advanced)
+
+The steps below are what `pickem.js` automates:
+
+```sh
+node parse_pickem.js "Dane osobiste.html" pickem.json
+node build_viewer.js pickem.json viewer.html
+```
 
 ## 5. (Optional) Add results for a Major that is not covered yet
 
