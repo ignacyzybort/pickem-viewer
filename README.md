@@ -67,6 +67,7 @@ make_sample.js      real export -> anonymized demo dataset
 data/results/       Swiss-stage standings, 12 Majors (2019-2026)
 data/layouts/       Valve tournament layouts (official names + point values)
 sample/             anonymized demo input + generated demo viewer
+assets/             app icon source (icon.html) + rendered PNG
 GUIDE.md            step-by-step instructions
 NOTES.md            format findings and limitations
 ```
