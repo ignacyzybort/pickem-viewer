@@ -4,6 +4,18 @@ Browse your **CS2 / CS:GO Major Pick'Em history** from a Steam personal-data exp
 every Major, every Swiss stage, every pick marked ✔ or ✘, your playoff bracket,
 board snapshots and souvenirs.
 
+## Features
+
+- Every Major gets its own visual identity: accent colors, emblem monogram,
+  organizer tag and year watermark
+- Self-contained HTML output: dark/light theme, "only misses" filter,
+  animated stage bars, playoff brackets and board-score sparklines
+- Scores picks against real Major standings: 3-0, advance (only 3-1/3-2 count),
+  0-3, and "wasted" picks are distinguished
+- Official stage names and point values via Valve's `GetTournamentLayout`
+- One command (or a double-click app) from export to viewer
+
+
 ## Demo
 
 `sample/` contains an anonymized, synthetic dataset (no personal data), so you can
