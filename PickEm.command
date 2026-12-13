@@ -1,0 +1,9 @@
+#!/bin/zsh
+# Double-click in Finder: opens the drag-and-drop Pick'Em UI in your browser.
+cd "$(dirname "$0")"
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js is required. Install it from https://nodejs.org/ (or 'brew install node'), then run this again."
+  read -r "?Press Enter to close..."
+  exit 1
+fi
+node ui.js

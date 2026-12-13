@@ -39,6 +39,10 @@ Then run everything with one command:
 node pickem.js "Dane osobiste.html"
 ```
 
+...or skip the terminal: double-click `PickEm.command` (macOS) or `pickem.cmd`
+(Windows). A page opens in your browser with a drop zone – drag the saved HTML
+onto it. (On macOS, the first launch may need right-click → Open.)
+
 Any file name works; quotes are only needed for spaces. If you leave out the
 file, `pickem.js` uses the newest saved Pick'Em page in Downloads. It:
 

@@ -18,15 +18,15 @@ open sample/viewer.sample.html
 
 1. Log in to Steam and open <https://steamcommunity.com/my/gcpd/730/?tab=majors>.
 2. Save the page as HTML (`Cmd+S` / `Ctrl+S`).
-3. Run one command:
+3. Open the app:
+   - **No terminal:** double-click `PickEm.command` (macOS) or `pickem.cmd`
+     (Windows), then drag the saved HTML into the page that opens.
+     On macOS the first launch may need right-click → Open.
+   - **Terminal:** `node pickem.js "Dane osobiste.html"`
 
-```sh
-node pickem.js "Dane osobiste.html"
-```
-
-`pickem.js` finds the export (or auto-detects the newest saved page in
-Downloads), parses it, fetches results for any Major not covered yet, builds
-`viewer.html` and opens it. `--refresh` re-fetches, `--no-open` skips opening.
+Either way the app parses your picks, fetches results for any Major not covered
+yet, builds `viewer.html` and opens it. `--refresh` re-fetches, `--no-open` skips
+opening.
 
 Results and playoff brackets are already included for every Major from 2019 to 2026,
 matched by city + year. The manual steps (adding a new Major, fetching official
@@ -35,6 +35,9 @@ layouts with a Steam Web API key) are in [GUIDE.md](GUIDE.md).
 ## Repository layout
 
 ```
+PickEm.command      double-click launcher (macOS)
+pickem.cmd          double-click launcher (Windows)
+ui.js               local drag-and-drop web UI
 pickem.js           one command: export -> results -> viewer.html (auto-detect)
 parse_pickem.js     Steam HTML export -> pickem.json
 group_picks.js      stage groups -> readable tickets (CLI)
