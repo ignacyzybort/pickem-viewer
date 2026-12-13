@@ -203,18 +203,18 @@ function renderViewer(data) {
   // monogram, emblem silhouette and a header pattern - like each Major's own
   // coin and viewer pass. Coin metal follows the coin tier when it is known.
   const THEMES = {
-    katowice2019: { accent: '#f97316', accent2: '#facc15', org: 'IEM', mark: 'KTW', shape: 'hex', pattern: 'chevrons' },
-    berlin2019: { accent: '#8b5cf6', accent2: '#22d3ee', org: 'StarLadder', mark: 'BER', shape: 'diamond', pattern: 'dots' },
-    stockholm2021: { accent: '#f59e0b', accent2: '#60a5fa', org: 'PGL', mark: 'STO', shape: 'shield', pattern: 'rings' },
-    antwerp2022: { accent: '#fb923c', accent2: '#f43f5e', org: 'PGL', mark: 'ANT', shape: 'octagon', pattern: 'stripes' },
-    rio2022: { accent: '#22c55e', accent2: '#facc15', org: 'IEM', mark: 'RIO', shape: 'hex', pattern: 'scan' },
-    paris2023: { accent: '#60a5fa', accent2: '#f472b6', org: 'BLAST', mark: 'PAR', shape: 'circle', pattern: 'grid' },
-    copenhagen2024: { accent: '#ef4444', accent2: '#fb923c', org: 'PGL', mark: 'CPH', shape: 'diamond', pattern: 'scan' },
-    shanghai2024: { accent: '#dc2626', accent2: '#f59e0b', org: 'Perfect World', mark: 'SHA', shape: 'octagon', pattern: 'rings' },
-    austin2025: { accent: '#f59e0b', accent2: '#a78bfa', org: 'BLAST', mark: 'AUS', shape: 'squircle', pattern: 'chevrons' },
-    budapest2025: { accent: '#a855f7', accent2: '#22d3ee', org: 'StarLadder', mark: 'BUD', shape: 'shield', pattern: 'dots' },
-    cologne2026: { accent: '#38bdf8', accent2: '#4ade80', org: 'IEM', mark: 'CGN', shape: 'hex', pattern: 'grid' },
-    singapore2026: { accent: '#22d3ee', accent2: '#fb7185', org: 'PGL', mark: 'SGP', shape: 'circle', pattern: 'stripes' },
+    katowice2019: { accent: '#f97316', accent2: '#facc15', org: 'IEM', mark: 'KTW', city: 'Katowice', shape: 'hex', pattern: 'chevrons' },
+    berlin2019: { accent: '#8b5cf6', accent2: '#22d3ee', org: 'StarLadder', mark: 'BER', city: 'Berlin', shape: 'diamond', pattern: 'dots' },
+    stockholm2021: { accent: '#f59e0b', accent2: '#60a5fa', org: 'PGL', mark: 'STO', city: 'Stockholm', shape: 'shield', pattern: 'rings' },
+    antwerp2022: { accent: '#fb923c', accent2: '#f43f5e', org: 'PGL', mark: 'ANT', city: 'Antwerp', shape: 'octagon', pattern: 'stripes' },
+    rio2022: { accent: '#22c55e', accent2: '#facc15', org: 'IEM', mark: 'RIO', city: 'Rio', shape: 'hex', pattern: 'scan' },
+    paris2023: { accent: '#60a5fa', accent2: '#f472b6', org: 'BLAST.tv', mark: 'PAR', city: 'Paris', shape: 'circle', pattern: 'grid' },
+    copenhagen2024: { accent: '#ef4444', accent2: '#fb923c', org: 'PGL', mark: 'CPH', city: 'Copenhagen', shape: 'diamond', pattern: 'scan' },
+    shanghai2024: { accent: '#dc2626', accent2: '#f59e0b', org: 'Perfect World', mark: 'SHA', city: 'Shanghai', shape: 'octagon', pattern: 'rings' },
+    austin2025: { accent: '#f59e0b', accent2: '#a78bfa', org: 'BLAST.tv', mark: 'AUS', city: 'Austin', shape: 'squircle', pattern: 'chevrons' },
+    budapest2025: { accent: '#a855f7', accent2: '#22d3ee', org: 'StarLadder', mark: 'BUD', city: 'Budapest', shape: 'shield', pattern: 'dots' },
+    cologne2026: { accent: '#38bdf8', accent2: '#4ade80', org: 'IEM', mark: 'CGN', city: 'Cologne', shape: 'hex', pattern: 'grid' },
+    singapore2026: { accent: '#22d3ee', accent2: '#fb7185', org: 'PGL', mark: 'SGP', city: 'Singapore', shape: 'circle', pattern: 'stripes' },
   };
 
   const SHAPES = ['circle', 'hex', 'diamond', 'octagon', 'shield', 'squircle'];
@@ -267,6 +267,21 @@ function renderViewer(data) {
       <path d="${area}" fill="${accent}" opacity="0.14"/>
       <path d="${line}" fill="none" stroke="${accent}" stroke-width="2" stroke-linejoin="round"/>
       ${pts.map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.2" fill="${accent}"/>`).join('')}
+    </svg>`;
+  }
+
+  // Laurel sprig ornament for the viewer pass (mirrored with `flip`).
+  function sprig(flip) {
+    return `<svg class="sprig${flip ? ' right' : ''}" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M42 46 C30 40 20 30 12 6" stroke="currentColor" stroke-width="1.3" fill="none"/>
+      <g fill="currentColor">
+        <ellipse cx="36" cy="40" rx="6" ry="2.4" transform="rotate(-30 36 40)"/>
+        <ellipse cx="30" cy="35" rx="6" ry="2.4" transform="rotate(-40 30 35)"/>
+        <ellipse cx="25" cy="29" rx="6" ry="2.4" transform="rotate(-50 25 29)"/>
+        <ellipse cx="20" cy="22" rx="6" ry="2.4" transform="rotate(-60 20 22)"/>
+        <ellipse cx="16" cy="15" rx="5.5" ry="2.2" transform="rotate(-70 16 15)"/>
+        <ellipse cx="13" cy="8" rx="5" ry="2" transform="rotate(-80 13 8)"/>
+      </g>
     </svg>`;
   }
 
@@ -465,30 +480,49 @@ function renderViewer(data) {
     const navLabel = (findMajor(ev.event) || {}).label || ev.event.replace(/ (CS2|CS:GO|Major|Championship)/g, '');
     const shape = theme.shape || 'circle';
     const pattern = theme.pattern || 'grid';
+    const city = theme.city || navLabel;
+    const modernPass = Number(year) >= 2024;
     // board is sorted oldest -> newest; its last value is the final challenge count
     const coinTier = board.length ? coinTierFor(board[board.length - 1].score) : null;
     navItems.push({ id: majorId, label: navLabel, color: theme.accent, shape });
 
     majorSections.push(`<section class="major pat-${pattern}" id="${majorId}" style="--accent:${theme.accent};--accent2:${theme.accent2}">
       <header class="major-head">
-        <div class="emblem shape-${shape} ${coinTier ? `coin-${coinTier}` : ''}"><span class="emblem-inner shape-${shape}">${htmlEscape(theme.mark)}</span></div>
-        <div class="major-title">
-          <h2>${htmlEscape(ev.event)}</h2>
-          <div class="major-meta">
-            ${theme.org ? `<span>${htmlEscape(theme.org)}</span><span class="sep">/</span>` : ''}
-            ${year ? `<span>${year}</span><span class="sep">/</span>` : ''}
-            <span>${stageData.length} Swiss stage${stageData.length === 1 ? '' : 's'}</span>
-            ${poData.length ? `<span class="sep">/</span><span>${poData.length} playoff picks</span>` : ''}
-            ${coinTier ? `<span class="sep">/</span><span class="coin-tag">${coinTier} coin</span>` : ''}
+        <div class="pass ${modernPass ? 'modern' : ''} ${coinTier ? `coin-${coinTier}` : ''}" role="img" aria-label="${htmlEscape(city)} ${year} viewer pass">
+          <div class="pass-main">
+            <div class="pass-title">Viewer Pass</div>
+            <div class="pass-center">
+              ${sprig(false)}
+              <div class="pass-medal shape-${shape}"><span class="pass-medal-inner shape-${shape}">${htmlEscape(theme.mark)}</span></div>
+              ${sprig(true)}
+            </div>
+            <div class="pass-city">${htmlEscape(city)} <span class="year">${year}</span></div>
+            <div class="pass-org">${htmlEscape(theme.org)}</div>
+          </div>
+          <div class="pass-stub">
+            <span class="pass-star">★</span>
+            <span class="pass-year">${year}</span>
+            <span class="pass-coin">1</span>
           </div>
         </div>
-        <div class="major-stats">
-          <span class="chip good">${t.hit} ✔</span>
-          <span class="chip bad">${t.miss} ✘</span>
-          ${t.pending ? `<span class="chip warn">${t.pending} …</span>` : ''}
-          <span class="chip acc">${accuracy === null ? '–' : accuracy + '%'}</span>
+        <div class="major-info">
+          <div class="major-title">
+            <h2>${htmlEscape(ev.event)}</h2>
+            <div class="major-meta">
+              ${theme.org ? `<span>${htmlEscape(theme.org)}</span><span class="sep">/</span>` : ''}
+              ${year ? `<span>${year}</span><span class="sep">/</span>` : ''}
+              <span>${stageData.length} Swiss stage${stageData.length === 1 ? '' : 's'}</span>
+              ${poData.length ? `<span class="sep">/</span><span>${poData.length} playoff picks</span>` : ''}
+              ${coinTier ? `<span class="sep">/</span><span class="coin-tag">${coinTier} coin</span>` : ''}
+            </div>
+          </div>
+          <div class="major-stats">
+            <span class="chip good">${t.hit} ✔</span>
+            <span class="chip bad">${t.miss} ✘</span>
+            ${t.pending ? `<span class="chip warn">${t.pending} …</span>` : ''}
+            <span class="chip acc">${accuracy === null ? '–' : accuracy + '%'}</span>
+          </div>
         </div>
-        <div class="major-watermark" aria-hidden="true">${year || theme.mark}</div>
       </header>
       <div class="major-body">
         ${coin}
@@ -513,10 +547,12 @@ function renderViewer(data) {
   const souvenirSection = data.souvenirs.length
     ? `<section class="major plain">
         <header class="major-head">
-          <div class="emblem shape-circle"><span class="emblem-inner shape-circle">◆</span></div>
-          <div class="major-title">
-            <h2>Souvenir packages</h2>
-            <div class="major-meta"><span>${data.souvenirs.length} items</span><span class="sep">/</span><span>from your inventory history</span></div>
+          <div class="major-info">
+            <div class="emblem shape-circle"><span class="emblem-inner shape-circle">◆</span></div>
+            <div class="major-title">
+              <h2>Souvenir packages</h2>
+              <div class="major-meta"><span>${data.souvenirs.length} items</span><span class="sep">/</span><span>from your inventory history</span></div>
+            </div>
           </div>
         </header>
         <div class="major-body"><ul class="souvenirs">${souvenirs}</ul></div>
@@ -654,15 +690,41 @@ function renderViewer(data) {
   }
   .major::before { content: ''; display: block; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .major-head { position: relative; display: flex; align-items: center; gap: 16px; padding: 22px 26px 8px; flex-wrap: wrap; }
-  .major-head > * { position: relative; z-index: 1; }
-  /* per-Major header pattern, fading out to the right */
-  .major-head::after {
+  .major-head { position: relative; padding: 22px 26px 8px; }
+  .major-info { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+  /* viewer-pass ticket */
+  .pass {
+    position: relative; display: flex; min-height: 156px; overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+    border-radius: 4px;
+    background:
+      radial-gradient(130% 150% at 42% 130%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
+      linear-gradient(118deg, color-mix(in srgb, var(--accent) 15%, #06080d) 0%, color-mix(in srgb, var(--accent2) 8%, #06080d) 55%, #06080d 100%);
+    box-shadow: 0 22px 44px -30px var(--accent), inset 0 0 70px color-mix(in srgb, var(--accent) 9%, transparent);
+    animation: rise .55s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .pass::before {
+    content: ''; position: absolute; inset: 7px; z-index: 3; pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); border-radius: 2px;
+  }
+  /* rayburst behind everything */
+  .pass::after {
     content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background-image: var(--pat); background-size: var(--pat-size, auto);
-    opacity: .5;
-    -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 55%, transparent 100%);
-    mask-image: linear-gradient(100deg, transparent 4%, #000 55%, transparent 100%);
+    background: repeating-conic-gradient(from -90deg at 42% 135%, color-mix(in srgb, var(--accent) 11%, transparent) 0deg 3.5deg, transparent 3.5deg 9deg);
+    -webkit-mask-image: radial-gradient(130% 130% at 42% 135%, #000 25%, transparent 68%);
+    mask-image: radial-gradient(130% 130% at 42% 135%, #000 25%, transparent 68%);
+  }
+  .pass-main {
+    position: relative; z-index: 1; flex: 1; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 13px 22px 14px;
+  }
+  /* per-Major pattern inside the pass */
+  .pass-main::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: var(--pat); background-size: var(--pat-size, auto); opacity: .55;
+    -webkit-mask-image: linear-gradient(100deg, transparent 2%, #000 45%, transparent 98%);
+    mask-image: linear-gradient(100deg, transparent 2%, #000 45%, transparent 98%);
   }
   .pat-grid { --pat: linear-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px); --pat-size: 22px 22px; }
   .pat-stripes { --pat: repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 22%, transparent) 0 2px, transparent 2px 13px); }
@@ -670,6 +732,61 @@ function renderViewer(data) {
   .pat-rings { --pat: repeating-radial-gradient(circle at 6% 120%, transparent 0 13px, color-mix(in srgb, var(--accent) 24%, transparent) 13px 14px); }
   .pat-chevrons { --pat: repeating-linear-gradient(135deg, transparent 0 13px, color-mix(in srgb, var(--accent) 22%, transparent) 13px 15px), repeating-linear-gradient(45deg, transparent 0 13px, color-mix(in srgb, var(--accent) 22%, transparent) 13px 15px); }
   .pat-scan { --pat: repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 20%, transparent) 0 1px, transparent 1px 6px); }
+  .pass-title {
+    font: 500 13px/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: .42em; text-transform: uppercase;
+    color: color-mix(in srgb, var(--text) 82%, var(--accent));
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .7);
+  }
+  .pass.modern .pass-title { font-family: inherit; font-weight: 800; letter-spacing: .3em; font-size: 12px; }
+  .pass-center { display: flex; align-items: center; gap: 20px; margin: 8px 0 4px; }
+  .pass-medal {
+    width: 64px; height: 64px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--coin-a, var(--accent)), var(--coin-b, var(--accent2)));
+    clip-path: var(--emblem-shape, circle(50%));
+    filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 45%, transparent));
+    transition: transform .2s;
+  }
+  .major:hover .pass-medal { transform: rotate(-4deg) scale(1.06); }
+  .pass-medal-inner {
+    width: 54px; height: 54px; display: grid; place-items: center;
+    clip-path: var(--emblem-shape, circle(50%));
+    background: color-mix(in srgb, #06080d 80%, var(--accent));
+    color: var(--accent); font-weight: 800; font-size: 14px; letter-spacing: .1em;
+  }
+  .sprig { width: 46px; height: 46px; flex: none; color: color-mix(in srgb, var(--accent) 65%, var(--dim)); opacity: .85; }
+  .sprig.right { transform: scaleX(-1); }
+  .pass-city {
+    font: 600 20px/1.1 Georgia, 'Times New Roman', serif;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--text);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .6);
+  }
+  .pass.modern .pass-city { font-family: inherit; font-weight: 800; letter-spacing: .05em; font-size: 21px; }
+  .pass-city .year { color: var(--accent); }
+  .pass-org { margin-top: 4px; font-size: 9.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+  .pass-stub {
+    position: relative; z-index: 2; flex: none; width: 86px;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 11px 0 10px;
+    border-left: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, #000 22%, transparent);
+  }
+  .pass-star {
+    font-size: 26px; line-height: 1; color: color-mix(in srgb, var(--accent) 85%, var(--text));
+    text-shadow: 0 0 16px var(--accent);
+  }
+  .pass-year {
+    writing-mode: vertical-rl; font: 700 14px/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: .24em; color: var(--dim); flex: 1;
+  }
+  .pass.modern .pass-year { font-family: inherit; }
+  .pass-coin {
+    width: 38px; height: 38px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 15px; color: #3b2b06;
+    background: radial-gradient(circle at 35% 28%, var(--coin-a, #ffe9a8), var(--coin-b, #b8860b) 72%);
+    box-shadow: 0 2px 0 -1px color-mix(in srgb, var(--coin-b, #b8860b) 70%, #000), 0 7px 14px -7px #000;
+  }
   /* emblem: a per-Major coin medallion - silhouette + metal + monogram */
   .emblem {
     flex: none; width: 54px; height: 54px; display: grid; place-items: center;
@@ -701,11 +818,6 @@ function renderViewer(data) {
   .major-meta { display: flex; flex-wrap: wrap; gap: 7px; color: var(--dim); font-size: 12.5px; margin-top: 3px; }
   .major-meta .sep { opacity: .4; }
   .major-stats { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .major-watermark {
-    position: absolute; right: 20px; top: -14px; font-size: 96px; font-weight: 900;
-    letter-spacing: -.06em; color: var(--accent); opacity: .05;
-    pointer-events: none; user-select: none;
-  }
   .major-body { padding: 12px 26px 24px; }
   .major.plain { --accent: var(--dim); --accent2: var(--faint); }
   h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--faint); margin: 24px 0 10px; font-weight: 700; }
@@ -834,7 +946,6 @@ function renderViewer(data) {
     .major-head { padding: 18px 18px 6px; }
     .major-body { padding: 10px 18px 20px; }
     .major-stats { margin-left: 0; justify-content: flex-start; }
-    .major-watermark { display: none; }
     .hero { padding-top: 36px; }
     .controls .hint { margin-left: 0; flex-basis: 100%; }
   }
@@ -877,10 +988,12 @@ ${majorSections.join('\n')}
 ${souvenirSection}
 <section class="major plain guide">
   <header class="major-head">
-    <div class="emblem shape-circle"><span class="emblem-inner shape-circle">?</span></div>
-    <div class="major-title">
-      <h2>Use this for your own Pick'Em history</h2>
-      <div class="major-meta"><span>one command, or double-click</span></div>
+    <div class="major-info">
+      <div class="emblem shape-circle"><span class="emblem-inner shape-circle">?</span></div>
+      <div class="major-title">
+        <h2>Use this for your own Pick'Em history</h2>
+        <div class="major-meta"><span>one command, or double-click</span></div>
+      </div>
     </div>
   </header>
   <div class="major-body">

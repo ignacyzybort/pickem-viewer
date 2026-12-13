@@ -6,8 +6,8 @@ board snapshots and souvenirs.
 
 ## Features
 
-- Every Major gets its own identity kit: accent colors, emblem silhouette
-  (hex, diamond, shield...), header pattern, coin medallion
+- Every Major renders as its own viewer-pass ticket: accent colors, emblem silhouette
+  (hex, diamond, shield...), ticket pattern, souvenir coin
   (bronze/silver/gold/diamond when known), organizer tag and year watermark
 - Self-contained HTML output: dark/light theme, "only misses" filter,
   animated stage bars, playoff brackets and board-score sparklines
