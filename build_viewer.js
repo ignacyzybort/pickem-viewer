@@ -482,8 +482,11 @@ function renderViewer(data) {
     const pattern = theme.pattern || 'grid';
     const city = theme.city || navLabel;
     const modernPass = Number(year) >= 2024;
-    // board is sorted oldest -> newest; its last value is the final challenge count
-    const coinTier = board.length ? coinTierFor(board[board.length - 1].score) : null;
+    // Coin tier: the last board snapshot can be stale (taken mid-event), so
+    // use the better of it and the challenge count recomputed from the picks.
+    const boardFinal = board.length ? board[board.length - 1].score : null;
+    const coinScore = Math.max(boardFinal ?? 0, challenges ?? 0);
+    const coinTier = coinScore ? coinTierFor(coinScore) : null;
     navItems.push({ id: majorId, label: navLabel, color: theme.accent, shape });
 
     majorSections.push(`<section class="major pat-${pattern}" id="${majorId}" style="--accent:${theme.accent};--accent2:${theme.accent2}">
