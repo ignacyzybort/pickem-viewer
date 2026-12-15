@@ -64,6 +64,6 @@ module.exports = {
   singapore2026: {
     qf: ['G2 Esports', 'Natus Vincere', 'THE ONE', 'FURIA'],
     sf: ['Natus Vincere', 'FURIA'],
-    final: null, // FURIA vs Natus Vincere, grand final on 13 Dec 2026
+    final: 'FURIA', // FURIA 3-1 Natus Vincere, 13 Dec 2026
   },
 };

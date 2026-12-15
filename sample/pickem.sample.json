@@ -269,7 +269,7 @@
           "picks": [
             {
               "index": null,
-              "team": "PVISION",
+              "team": "FURIA",
               "submitted": "2026-12-09 09:06:55 GMT",
               "itemId": "0"
             }
@@ -285,13 +285,13 @@
           "picks": [
             {
               "index": null,
-              "team": "B8",
+              "team": "BBT",
               "submitted": "2026-05-25 23:06:21 GMT",
               "itemId": "0"
             },
             {
               "index": 1,
-              "team": "BBT",
+              "team": "B8",
               "submitted": "2026-05-25 23:06:21 GMT",
               "itemId": "0"
             },
@@ -303,7 +303,7 @@
             },
             {
               "index": 3,
-              "team": "FQ",
+              "team": "M80",
               "submitted": "2026-05-25 23:06:21 GMT",
               "itemId": "0"
             },
@@ -321,25 +321,25 @@
             },
             {
               "index": 6,
-              "team": "M80",
-              "submitted": "2026-05-25 23:06:21 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 7,
-              "team": "BIG",
-              "submitted": "2026-05-25 23:06:21 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 8,
               "team": "GG",
               "submitted": "2026-05-25 23:06:21 GMT",
               "itemId": "0"
             },
             {
+              "index": 7,
+              "team": "FQ",
+              "submitted": "2026-05-25 23:06:21 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 8,
+              "team": "SIN",
+              "submitted": "2026-05-25 23:06:21 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 9,
-              "team": "TDU",
+              "team": "TL",
               "submitted": "2026-05-25 23:06:21 GMT",
               "itemId": "0"
             }
@@ -350,19 +350,19 @@
           "picks": [
             {
               "index": null,
-              "team": "TS",
-              "submitted": "2026-06-05 23:28:27 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 1,
               "team": "FUT",
               "submitted": "2026-06-05 23:28:27 GMT",
               "itemId": "0"
             },
             {
+              "index": 1,
+              "team": "TS",
+              "submitted": "2026-06-05 23:28:27 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 2,
-              "team": "B8",
+              "team": "LEG",
               "submitted": "2026-06-05 23:28:27 GMT",
               "itemId": "0"
             },
@@ -374,37 +374,37 @@
             },
             {
               "index": 4,
-              "team": "BBT",
-              "submitted": "2026-06-05 23:28:27 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 5,
               "team": "MNT",
               "submitted": "2026-06-05 23:28:27 GMT",
               "itemId": "0"
             },
             {
+              "index": 5,
+              "team": "BBT",
+              "submitted": "2026-06-05 23:28:27 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 6,
-              "team": "FQ",
+              "team": "PAIN",
               "submitted": "2026-06-05 23:28:27 GMT",
               "itemId": "0"
             },
             {
               "index": 7,
-              "team": "TYL",
+              "team": "BIG",
               "submitted": "2026-06-05 23:28:27 GMT",
               "itemId": "0"
             },
             {
               "index": 8,
-              "team": "GL",
+              "team": "FQ",
               "submitted": "2026-06-05 23:28:27 GMT",
               "itemId": "0"
             },
             {
               "index": 9,
-              "team": "BIG",
+              "team": "9Z",
               "submitted": "2026-06-05 23:28:27 GMT",
               "itemId": "0"
             }
@@ -427,19 +427,19 @@
             },
             {
               "index": 2,
-              "team": "9Z",
-              "submitted": "2026-06-09 21:26:08 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 3,
               "team": "FLC",
               "submitted": "2026-06-09 21:26:08 GMT",
               "itemId": "0"
             },
             {
-              "index": 4,
+              "index": 3,
               "team": "BBT",
+              "submitted": "2026-06-09 21:26:08 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 4,
+              "team": "9Z",
               "submitted": "2026-06-09 21:26:08 GMT",
               "itemId": "0"
             },
@@ -457,7 +457,7 @@
             },
             {
               "index": 7,
-              "team": "LEG",
+              "team": "NAVI",
               "submitted": "2026-06-09 21:26:08 GMT",
               "itemId": "0"
             },
@@ -469,7 +469,7 @@
             },
             {
               "index": 9,
-              "team": "MOUZ",
+              "team": "MNT",
               "submitted": "2026-06-09 21:26:08 GMT",
               "itemId": "0"
             }
@@ -480,7 +480,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Falcons",
+              "team": "Aurora",
               "submitted": "2026-06-16 12:35:20 GMT",
               "itemId": "0"
             }
@@ -491,7 +491,7 @@
           "picks": [
             {
               "index": null,
-              "team": "FUR",
+              "team": "FUT",
               "submitted": "2026-06-16 12:35:20 GMT",
               "itemId": "0"
             }
@@ -502,7 +502,7 @@
           "picks": [
             {
               "index": null,
-              "team": "FURIA",
+              "team": "PAIN",
               "submitted": "2026-06-16 12:35:20 GMT",
               "itemId": "0"
             }
@@ -513,7 +513,7 @@
           "picks": [
             {
               "index": null,
-              "team": "BIG",
+              "team": "Falcons",
               "submitted": "2026-06-16 12:35:20 GMT",
               "itemId": "0"
             }
@@ -535,7 +535,7 @@
           "picks": [
             {
               "index": null,
-              "team": "FURIA",
+              "team": "MIBR",
               "submitted": "2026-06-16 12:35:20 GMT",
               "itemId": "0"
             }
@@ -546,7 +546,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Falcons",
+              "team": "B8",
               "submitted": "2026-06-16 12:35:20 GMT",
               "itemId": "0"
             }
@@ -562,61 +562,61 @@
           "picks": [
             {
               "index": null,
-              "team": "FQ",
-              "submitted": "2025-11-24 00:20:13 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 1,
               "team": "M80",
               "submitted": "2025-11-24 00:20:13 GMT",
               "itemId": "0"
             },
             {
+              "index": 1,
+              "team": "FQ",
+              "submitted": "2025-11-24 00:20:13 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 2,
-              "team": "IMP",
-              "submitted": "2025-11-24 00:20:13 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 3,
-              "team": "B8",
-              "submitted": "2025-11-24 00:20:13 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 4,
               "team": "NIP",
               "submitted": "2025-11-24 00:20:13 GMT",
               "itemId": "0"
             },
             {
+              "index": 3,
+              "team": "IMP",
+              "submitted": "2025-11-24 00:20:13 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 4,
+              "team": "B8",
+              "submitted": "2025-11-24 00:20:13 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 5,
-              "team": "FNC",
+              "team": "FAZE",
               "submitted": "2025-11-24 00:20:13 GMT",
               "itemId": "0"
             },
             {
               "index": 6,
-              "team": "PARI",
+              "team": "LEG",
               "submitted": "2025-11-24 00:20:13 GMT",
               "itemId": "0"
             },
             {
               "index": 7,
-              "team": "RED",
-              "submitted": "2025-11-24 00:20:13 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 8,
               "team": "LV",
               "submitted": "2025-11-24 00:20:13 GMT",
               "itemId": "0"
             },
             {
+              "index": 8,
+              "team": "RA",
+              "submitted": "2025-11-24 00:20:13 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 9,
-              "team": "GL",
+              "team": "PARI",
               "submitted": "2025-11-24 00:20:13 GMT",
               "itemId": "0"
             }
@@ -627,25 +627,25 @@
           "picks": [
             {
               "index": null,
-              "team": "FAZE",
-              "submitted": "2025-11-28 13:37:09 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 1,
               "team": "NAVI",
               "submitted": "2025-11-28 13:37:09 GMT",
               "itemId": "0"
             },
             {
+              "index": 1,
+              "team": "FAZE",
+              "submitted": "2025-11-28 13:37:09 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 2,
-              "team": "B8",
+              "team": "PUA",
               "submitted": "2025-11-28 13:37:09 GMT",
               "itemId": "0"
             },
             {
               "index": 3,
-              "team": "PARI",
+              "team": "B8",
               "submitted": "2025-11-28 13:37:09 GMT",
               "itemId": "0"
             },
@@ -657,19 +657,19 @@
             },
             {
               "index": 5,
-              "team": "3D",
+              "team": "TL",
               "submitted": "2025-11-28 13:37:09 GMT",
               "itemId": "0"
             },
             {
               "index": 6,
-              "team": "M80",
+              "team": "PARI",
               "submitted": "2025-11-28 13:37:09 GMT",
               "itemId": "0"
             },
             {
               "index": 7,
-              "team": "TYL",
+              "team": "AST",
               "submitted": "2025-11-28 13:37:09 GMT",
               "itemId": "0"
             },
@@ -681,7 +681,7 @@
             },
             {
               "index": 9,
-              "team": "AST",
+              "team": "M80",
               "submitted": "2025-11-28 13:37:09 GMT",
               "itemId": "0"
             }
@@ -692,49 +692,49 @@
           "picks": [
             {
               "index": null,
-              "team": "TS",
-              "submitted": "2025-12-04 09:05:50 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 1,
               "team": "FUR",
               "submitted": "2025-12-04 09:05:50 GMT",
               "itemId": "0"
             },
             {
+              "index": 1,
+              "team": "TS",
+              "submitted": "2025-12-04 09:05:50 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 2,
-              "team": "FLC",
-              "submitted": "2025-12-04 09:05:50 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 3,
-              "team": "NAVI",
-              "submitted": "2025-12-04 09:05:50 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 4,
               "team": "TM",
               "submitted": "2025-12-04 09:05:50 GMT",
               "itemId": "0"
             },
             {
+              "index": 3,
+              "team": "VIT",
+              "submitted": "2025-12-04 09:05:50 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 4,
+              "team": "NAVI",
+              "submitted": "2025-12-04 09:05:50 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 5,
-              "team": "MOUZ",
+              "team": "FAZE",
               "submitted": "2025-12-04 09:05:50 GMT",
               "itemId": "0"
             },
             {
               "index": 6,
-              "team": "PUA",
+              "team": "3D",
               "submitted": "2025-12-04 09:05:50 GMT",
               "itemId": "0"
             },
             {
               "index": 7,
-              "team": "VIT",
+              "team": "FLC",
               "submitted": "2025-12-04 09:05:50 GMT",
               "itemId": "0"
             },
@@ -746,7 +746,7 @@
             },
             {
               "index": 9,
-              "team": "FAZE",
+              "team": "IMP",
               "submitted": "2025-12-04 09:05:50 GMT",
               "itemId": "0"
             }
@@ -757,7 +757,7 @@
           "picks": [
             {
               "index": null,
-              "team": "G2",
+              "team": "3D",
               "submitted": "2025-12-08 11:51:49 GMT",
               "itemId": "0"
             }
@@ -768,7 +768,7 @@
           "picks": [
             {
               "index": null,
-              "team": "FaZe Clan",
+              "team": "NRG",
               "submitted": "2025-12-08 11:51:49 GMT",
               "itemId": "0"
             }
@@ -779,7 +779,7 @@
           "picks": [
             {
               "index": null,
-              "team": "3D",
+              "team": "Team Spirit",
               "submitted": "2025-12-08 11:51:49 GMT",
               "itemId": "0"
             }
@@ -790,7 +790,7 @@
           "picks": [
             {
               "index": null,
-              "team": "NRG",
+              "team": "Team Spirit",
               "submitted": "2025-12-08 11:51:49 GMT",
               "itemId": "0"
             }
@@ -801,7 +801,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Vitality",
+              "team": "FaZe Clan",
               "submitted": "2025-12-08 11:51:49 GMT",
               "itemId": "0"
             }
@@ -812,7 +812,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Vitality",
+              "team": "FaZe Clan",
               "submitted": "2025-12-08 11:51:49 GMT",
               "itemId": "0"
             }
@@ -823,7 +823,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Vitality",
+              "team": "IMP",
               "submitted": "2025-12-08 11:51:49 GMT",
               "itemId": "0"
             }
@@ -839,55 +839,55 @@
           "picks": [
             {
               "index": null,
-              "team": "Copenhagen Flames",
-              "submitted": "2021-10-24 08:11:21 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 1,
-              "team": "MOUZ",
-              "submitted": "2021-10-24 08:11:21 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 2,
-              "team": "Entropiq",
-              "submitted": "2021-10-24 08:11:21 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 3,
-              "team": "Astralis",
-              "submitted": "2021-10-24 08:11:21 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 4,
-              "team": "ENCE",
-              "submitted": "2021-10-24 08:11:21 GMT",
-              "itemId": "0"
-            },
-            {
-              "index": 5,
               "team": "FaZe Clan",
               "submitted": "2021-10-24 08:11:21 GMT",
               "itemId": "0"
             },
             {
-              "index": 6,
-              "team": "SHA",
+              "index": 1,
+              "team": "Virtus.pro",
               "submitted": "2021-10-24 08:11:21 GMT",
               "itemId": "0"
             },
             {
-              "index": 7,
+              "index": 2,
+              "team": "Astralis",
+              "submitted": "2021-10-24 08:11:21 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 3,
+              "team": "ENCE",
+              "submitted": "2021-10-24 08:11:21 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 4,
+              "team": "Heroic",
+              "submitted": "2021-10-24 08:11:21 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 5,
+              "team": "Copenhagen Flames",
+              "submitted": "2021-10-24 08:11:21 GMT",
+              "itemId": "0"
+            },
+            {
+              "index": 6,
               "team": "Renegades",
               "submitted": "2021-10-24 08:11:21 GMT",
               "itemId": "0"
             },
             {
+              "index": 7,
+              "team": "paiN Gaming",
+              "submitted": "2021-10-24 08:11:21 GMT",
+              "itemId": "0"
+            },
+            {
               "index": 8,
-              "team": "Virtus.pro",
+              "team": "Entropiq",
               "submitted": "2021-10-24 08:11:21 GMT",
               "itemId": "0"
             }
@@ -898,7 +898,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Team Spirit",
+              "team": "GODSENT",
               "submitted": "2021-11-03 19:21:04 GMT",
               "itemId": "0"
             }
@@ -909,7 +909,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Gambit Esports",
+              "team": "paiN Gaming",
               "submitted": "2021-11-03 19:21:04 GMT",
               "itemId": "0"
             }
@@ -920,7 +920,7 @@
           "picks": [
             {
               "index": null,
-              "team": "GODSENT",
+              "team": "Heroic",
               "submitted": "2021-11-03 19:21:04 GMT",
               "itemId": "0"
             }
@@ -931,7 +931,7 @@
           "picks": [
             {
               "index": null,
-              "team": "paiN Gaming",
+              "team": "Heroic",
               "submitted": "2021-11-03 19:21:04 GMT",
               "itemId": "0"
             }
@@ -964,7 +964,7 @@
           "picks": [
             {
               "index": null,
-              "team": "Natus Vincere",
+              "team": "TYLOO",
               "submitted": "2021-11-03 19:21:04 GMT",
               "itemId": "0"
             }
@@ -987,22 +987,22 @@
     {
       "board": "pickem_singapore2026_team",
       "updated": "2026-12-01 16:51:46 GMT",
-      "score": 2
+      "score": 3
     },
     {
       "board": "pickem_singapore2026_team",
       "updated": "2026-12-07 02:11:44 GMT",
-      "score": 3
+      "score": 4
     },
     {
       "board": "pickem_singapore2026_team",
       "updated": "2026-12-08 17:51:01 GMT",
-      "score": 3
+      "score": 4
     },
     {
       "board": "pickem_singapore2026_team",
       "updated": "2026-12-11 18:45:43 GMT",
-      "score": 4
+      "score": 5
     },
     {
       "board": "pickem_cologne2026_team",
@@ -1017,7 +1017,7 @@
     {
       "board": "pickem_cologne2026_team",
       "updated": "2026-06-05 20:23:47 GMT",
-      "score": 2
+      "score": 3
     },
     {
       "board": "pickem_cologne2026_team",
@@ -1062,17 +1062,17 @@
     {
       "board": "pickem_bud2025_team",
       "updated": "2025-11-28 05:55:44 GMT",
-      "score": 3
+      "score": 4
     },
     {
       "board": "pickem_bud2025_team",
       "updated": "2025-12-02 22:50:08 GMT",
-      "score": 3
+      "score": 5
     },
     {
       "board": "pickem_bud2025_team",
       "updated": "2025-12-08 11:51:49 GMT",
-      "score": 4
+      "score": 6
     }
   ],
   "souvenirs": []
