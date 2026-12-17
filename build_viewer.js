@@ -794,6 +794,19 @@ function renderViewer(data) {
     .sort((a, b) => b.sev - a.sev)[0];
   const perfectTotal = storyMajors.reduce((n, m) => n + (m.perfectStages || 0), 0);
   const stageTotal = storyMajors.reduce((n, m) => n + m.stages.length, 0);
+  const cursed = teams.filter((x) => x.picks >= 2 && x.hits === 0).sort((a, b) => b.picks - a.picks).slice(0, 3);
+  const majorsByTeam = new Map();
+  for (const m of storyMajors) {
+    const seen = new Set([...m.stages.flatMap((s) => s.picks.map((p) => canon(p.team))), ...m.playoffs.map((p) => canon(p.team))]);
+    for (const k of seen) {
+      if (!majorsByTeam.has(k)) majorsByTeam.set(k, new Set());
+      majorsByTeam.get(k).add(m.city);
+    }
+  }
+  const callback = favorite ? majorsByTeam.get(canon(favorite.name)) : null;
+  const accs = storyMajors.filter((m) => m.accuracy !== null).map((m) => m.accuracy);
+  const avgAcc = accs.length ? Math.round(accs.reduce((a, b) => a + b, 0) / accs.length) : null;
+  for (const m of storyMajors) m.vsAvg = m.accuracy !== null && avgAcc !== null ? m.accuracy - avgAcc : null;
 
   const careerSection = storyMajors.length
     ? `<section class="major plain career">
@@ -808,13 +821,14 @@ function renderViewer(data) {
         </header>
         <div class="major-body">
           <div class="career-grid">
-            ${favorite ? `<div class="career-stat"><b>${htmlEscape(favorite.name)}</b><span>most picked · ×${favorite.picks}, ${favorite.hits} right</span></div>` : ''}
+            ${favorite ? `<div class="career-stat"><b>${htmlEscape(favorite.name)}</b><span>most picked · ×${favorite.picks}, ${favorite.hits} right${callback ? ` · ${callback.size}/${storyMajors.length} Majors` : ''}</span></div>` : ''}
             ${bestMajor ? `<div class="career-stat"><b>${bestMajor.accuracy}%</b><span>best Major · ${htmlEscape(bestMajor.city)} ${bestMajor.year}</span></div>` : ''}
             ${worstMajor && worstMajor !== bestMajor ? `<div class="career-stat"><b>${worstMajor.accuracy}%</b><span>worst Major · ${htmlEscape(worstMajor.city)} ${worstMajor.year}</span></div>` : ''}
             ${champFinals.length ? `<div class="career-stat"><b>${champHits}/${champFinals.length}</b><span>champion calls correct</span></div>` : ''}
             ${blind ? `<div class="career-stat"><b>${htmlEscape(blind.name)}</b><span>blind spot · ${blind.hits}/${blind.picks} right</span></div>` : ''}
             ${worstSure ? `<div class="career-stat"><b>${htmlEscape(worstSure.team)}</b><span>most certain wrong · ${htmlEscape(worstSure.kind)} pick, ${htmlEscape(worstSure.stage)}</span></div>` : ''}
             <div class="career-stat"><b>${perfectTotal}/${stageTotal}</b><span>perfect stages</span></div>
+            ${cursed.length ? `<div class="career-stat"><b>${cursed.map((x) => htmlEscape(x.name)).join(', ')}</b><span>cursed graveyard · never right</span></div>` : ''}
           </div>
           ${nemeses.length ? `<h3>Nemesis board</h3>
           <div class="nemesis-list">${nemeses
@@ -1726,7 +1740,7 @@ ${souvenirSection}
     const reveal = ease((t - 1.2) / .9);
     if (reveal > 0) text(String(Math.round(m.hit * reveal)), w / 2, h * .5, '800 56px ' + SANS, '#e7ecf3', 'center');
     text('CORRECT PICKS', w / 2, h * .57, '700 12px ' + SANS, 'rgb(139,149,166)', 'center', 4);
-    if (m.accuracy !== null) text(m.accuracy + '% accuracy', w / 2, h * .64, '600 15px ' + SANS, rgba(m.accent, .95), 'center');
+    if (m.accuracy !== null) text(m.accuracy + '% accuracy' + (m.vsAvg !== null && m.vsAvg !== undefined ? '  ·  ' + (m.vsAvg >= 0 ? '+' : '') + m.vsAvg + ' vs your average' : ''), w / 2, h * .64, '600 15px ' + SANS, rgba(m.accent, .95), 'center');
     if (m.coinTier) text(m.coinTier.toUpperCase() + ' COIN', w / 2, h * .69, '700 12px ' + SANS, '#f5c542', 'center', 3);
     if (m.fieldTotal) {
       text('SWISS STAGES · YOU ' + m.fieldTotal.you + ' · FIELD ' + m.fieldTotal.avg + ' · PERFECT ' + m.fieldTotal.perfect, w / 2, h * .75, '600 11px ' + SANS, 'rgb(139,149,166)', 'center', 1);
