@@ -478,6 +478,20 @@ function renderViewer(data) {
       }
     }
     const perfectStages = stageData.filter((s) => s.picks.length && s.picks.every((p) => p.status === 'hit')).length;
+
+    // heartbreak index: decider losses on teams you backed
+    let decidersLost = 0;
+    if (allMatches) {
+      const myPicks = stageData.flatMap((s) => s.picks.map((p) => p.team));
+      const isMine = (team) => myPicks.some((p) => sameTeam(p, team));
+      for (const m of allMatches) {
+        const win = m.score1 > m.score2 ? m.team1 : m.team2;
+        const lose = win === m.team1 ? m.team2 : m.team1;
+        const hi = Math.max(m.score1, m.score2);
+        const lo = Math.min(m.score1, m.score2);
+        if (isMine(lose) && !isMine(win) && hi === 2 && lo === 1) decidersLost++;
+      }
+    }
     const fieldTotal = {
       you: stageData.reduce((n, s) => n + s.hits, 0),
       avg: Math.round(stageData.reduce((n, s) => n + (s.field ? s.field.avg : 0), 0) * 10) / 10,
@@ -532,6 +546,12 @@ function renderViewer(data) {
       for (const h of stageHits) challenges += 1 + (h >= 5 ? 1 : 0);
       challenges += 1 + (qfHits >= 2 ? 1 : 0) + (sfHits >= 1 ? 1 : 0) + (finalHit ? 1 : 0);
       challenges = Math.min(challenges, 11);
+    }
+    // near-miss margin: one pick short of the next coin tier
+    let nearMiss = null;
+    if (challenges !== null && challenges < 11) {
+      const nextTier = challenges >= 8 ? 11 : challenges >= 4 ? 8 : 4;
+      if (nextTier - challenges === 1) nearMiss = nextTier === 11 ? 'diamond' : nextTier === 8 ? 'gold' : 'silver';
     }
 
     // board snapshots
@@ -624,6 +644,7 @@ function renderViewer(data) {
       : '';
 
     const quip = [
+      nearMiss ? `<span class="quip">${nearMiss} coin was 1 pick away</span>` : '',
       finalPick && finalPick.status !== 'unknown'
         ? `<span class="quip">Champion call: ${htmlEscape(finalPick.team)} ${
             finalPick.status === 'hit' ? '✔' : finalPick.status === 'pending' ? '…' : '✘'
@@ -680,6 +701,8 @@ function renderViewer(data) {
       fieldTotal,
       certainWrong,
       perfectStages,
+      nearMiss,
+      decidersLost,
     });
     const storyIndex = storyMajors.length - 1;
 
@@ -807,6 +830,7 @@ function renderViewer(data) {
   const accs = storyMajors.filter((m) => m.accuracy !== null).map((m) => m.accuracy);
   const avgAcc = accs.length ? Math.round(accs.reduce((a, b) => a + b, 0) / accs.length) : null;
   for (const m of storyMajors) m.vsAvg = m.accuracy !== null && avgAcc !== null ? m.accuracy - avgAcc : null;
+  const deciderTotal = storyMajors.reduce((n, m) => n + (m.decidersLost || 0), 0);
 
   const careerSection = storyMajors.length
     ? `<section class="major plain career">
@@ -829,6 +853,7 @@ function renderViewer(data) {
             ${worstSure ? `<div class="career-stat"><b>${htmlEscape(worstSure.team)}</b><span>most certain wrong · ${htmlEscape(worstSure.kind)} pick, ${htmlEscape(worstSure.stage)}</span></div>` : ''}
             <div class="career-stat"><b>${perfectTotal}/${stageTotal}</b><span>perfect stages</span></div>
             ${cursed.length ? `<div class="career-stat"><b>${cursed.map((x) => htmlEscape(x.name)).join(', ')}</b><span>cursed graveyard · never right</span></div>` : ''}
+            ${deciderTotal ? `<div class="career-stat"><b>${deciderTotal}</b><span>heartbreak index · decider losses</span></div>` : ''}
           </div>
           ${nemeses.length ? `<h3>Nemesis board</h3>
           <div class="nemesis-list">${nemeses
