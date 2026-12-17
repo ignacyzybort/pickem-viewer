@@ -1523,8 +1523,7 @@ ${souvenirSection}
     return list;
   }
 
-  function wrapText(str, x, y, maxW, lineH, font, color, align) {
-    storyCtx.font = font;
+  function wrapText(str, x, y, maxW, lineH, font, color, align) {    storyCtx.font = font;
     storyCtx.fillStyle = color;
     storyCtx.textAlign = align || 'center';
     storyCtx.textBaseline = 'middle';
@@ -1540,6 +1539,26 @@ ${souvenirSection}
     }
     if (lineStr) lines.push(lineStr);
     lines.forEach((l, i) => storyCtx.fillText(l, x, y + i * lineH));
+  }
+
+  // Documentary lower-third strip.
+  function chyron(accent, label, line, t) {
+    const w = W(), h = H();
+    const a = ease((t - 2.6) / .5);
+    if (a <= 0) return;
+    storyCtx.save();
+    storyCtx.globalAlpha = a;
+    const bw = Math.min(560, w - 48);
+    const x = 24;
+    const y = h - 96;
+    storyCtx.fillStyle = 'rgba(5,7,11,.78)';
+    roundRect(x, y, bw, 38, 6);
+    storyCtx.fill();
+    storyCtx.fillStyle = accent;
+    storyCtx.fillRect(x, y, 3, 38);
+    text(label.toUpperCase(), x + 14, y + 12, '800 9px ' + SANS, accent, 'left', 2);
+    text(line, x + 14, y + 26, '500 12px ' + SANS, '#c9d3e0', 'left');
+    storyCtx.restore();
   }
 
   function drawBg(m) {
@@ -1682,6 +1701,7 @@ ${souvenirSection}
         text(String(val) + (r[3] ? '  ·  ' + r[3] : ''), x + barW + 12, y + 4, '500 10px ' + SANS, 'rgb(139,149,166)', 'left');
       });
     }
+    chyron(m.accent, stage.name + ' · ' + stage.date, stage.picks.filter((p) => p.status === 'hit').length + ' picks · beat ' + (f ? f.pct + '%' : '?') + ' of the field', t);
   }
 
   function drawPlayoffs(m, picks, t) {
@@ -1714,6 +1734,7 @@ ${souvenirSection}
       }
       storyCtx.restore();
     });
+    chyron(m.accent, 'Playoffs', 'you called ' + picks.filter((p) => p.status === 'hit').length + ' of ' + picks.length, t);
   }
 
   function drawMatches(m, rows, t) {
