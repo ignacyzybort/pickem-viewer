@@ -287,6 +287,7 @@ function renderViewer(data) {
 
   // --- build one major ------------------------------------------------------
   const majorSections = [];
+  const storyMajors = [];
   const navItems = [];
   const global = { hit: 0, miss: 0, pending: 0 };
 
@@ -489,6 +490,29 @@ function renderViewer(data) {
     const coinTier = coinScore ? coinTierFor(coinScore) : null;
     navItems.push({ id: majorId, label: navLabel, color: theme.accent, shape });
 
+    // story-mode data: everything the animated story needs, per Major
+    storyMajors.push({
+      name: ev.event,
+      city,
+      year,
+      mark: theme.mark,
+      accent: theme.accent,
+      accent2: theme.accent2,
+      shape,
+      coinTier,
+      hit: t.hit,
+      miss: t.miss,
+      pending: t.pending,
+      accuracy,
+      stages: stageData.map((s) => ({
+        name: s.name,
+        date: s.submitted.replace(' GMT', ' UTC').slice(0, 10),
+        picks: s.picks.map((p) => ({ team: p.team, kind: p.kind, status: p.status })),
+      })),
+      playoffs: poData.map((p) => ({ label: p.label, team: p.team, status: p.status })),
+    });
+    const storyIndex = storyMajors.length - 1;
+
     majorSections.push(`<section class="major pat-${pattern}" id="${majorId}" style="--accent:${theme.accent};--accent2:${theme.accent2}">
       <header class="major-head">
         <div class="pass ${modernPass ? 'modern' : ''} ${coinTier ? `coin-${coinTier}` : ''}" role="img" aria-label="${htmlEscape(city)} ${year} viewer pass">
@@ -524,6 +548,7 @@ function renderViewer(data) {
             <span class="chip bad">${t.miss} ✘</span>
             ${t.pending ? `<span class="chip warn">${t.pending} …</span>` : ''}
             <span class="chip acc">${accuracy === null ? '–' : accuracy + '%'}</span>
+            <button class="story-btn" type="button" data-story="${storyIndex}">▶ story</button>
           </div>
         </div>
       </header>
@@ -539,6 +564,7 @@ function renderViewer(data) {
 
   const globalDecided = global.hit + global.miss;
   const globalAccuracy = globalDecided ? Math.round((100 * global.hit) / globalDecided) : 0;
+  const storyJson = JSON.stringify(storyMajors).replace(/</g, '\\u003c');
 
   const souvenirs = data.souvenirs
     .map(
@@ -960,6 +986,33 @@ function renderViewer(data) {
     body::before, .jump-nav, .controls, .dot { display: none; }
     .major { break-inside: avoid; box-shadow: none; border-color: #ccc; }
   }
+  /* story mode */
+  .story-btn {
+    font: inherit; font-size: 12px; color: var(--text); background: var(--panel2);
+    border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; cursor: pointer;
+    transition: border-color .15s, transform .15s;
+  }
+  .story-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  #story { position: fixed; inset: 0; z-index: 100; display: none; background: #05070b; }
+  #story.open { display: block; }
+  #story-canvas { width: 100%; height: 100%; display: block; }
+  .story-top {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center;
+    justify-content: space-between; padding: 14px 18px; pointer-events: none;
+  }
+  .story-top > * { pointer-events: auto; }
+  .story-caption { color: var(--dim); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .story-top-actions { display: flex; gap: 8px; }
+  .story-top-actions button, .story-controls button {
+    font: inherit; font-size: 12px; color: var(--text); background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12); border-radius: 9px; padding: 6px 12px; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .story-top-actions button:hover, .story-controls button:hover { border-color: var(--accent); background: rgba(255, 255, 255, .1); }
+  .story-controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; }
+  .story-hint { color: var(--faint); font-size: 11.5px; margin-left: 8px; }
+  .story-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .08); }
+  .story-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
 </style>
 </head>
 <body>
@@ -982,6 +1035,7 @@ function renderViewer(data) {
   <div class="controls">
     <label><input type="checkbox" id="onlyMisses"> only misses</label>
     <button id="theme" type="button" aria-label="toggle color theme">◐ theme</button>
+    ${storyMajors.length ? '<button id="storyAll" type="button">▶ story mode</button>' : ''}
     <span class="hint">✔ correct · ✘ wrong · … pending · <b>adv</b> counts only for 3-1/3-2</span>
   </div>
 </header>
@@ -1015,10 +1069,440 @@ ${souvenirSection}
 </section>
 </main>
 <footer>Built from a Steam personal-data export · Results from Wikipedia/Liquipedia · Layouts from Valve's Steam Web API</footer>
+<div id="story" aria-hidden="true">
+  <canvas id="story-canvas"></canvas>
+  <div class="story-top">
+    <div class="story-caption" id="storyCaption"></div>
+    <div class="story-top-actions">
+      <button id="storyRecord" type="button" title="record this story as a video">⏺ record</button>
+      <button id="storyClose" type="button" title="close (Esc)">✕</button>
+    </div>
+  </div>
+  <div class="story-controls">
+    <button id="storyPrev" type="button" title="previous (←)">⏮</button>
+    <button id="storyPlay" type="button" title="play / pause (space)">❚❚</button>
+    <button id="storyNext" type="button" title="next (→)">⏭</button>
+    <span class="story-hint" id="storyHint"></span>
+  </div>
+  <div class="story-progress"><i id="storyBar"></i></div>
+</div>
+<script id="story-data" type="application/json">${storyJson}</script>
 <script>
   const only = document.getElementById('onlyMisses');
   only.addEventListener('change', () => document.body.classList.toggle('only-misses', only.checked));
   document.getElementById('theme').addEventListener('click', () => document.body.classList.toggle('light'));
+
+  // ---- story mode -------------------------------------------------------
+  const storyData = JSON.parse(document.getElementById('story-data').textContent);
+  const storyEl = document.getElementById('story');
+  const storyCanvas = document.getElementById('story-canvas');
+  const storyCtx = storyCanvas.getContext('2d');
+  const storyBar = document.getElementById('storyBar');
+  const storyCaption = document.getElementById('storyCaption');
+  const storyHint = document.getElementById('storyHint');
+  const storyPlayBtn = document.getElementById('storyPlay');
+  const storyRecordBtn = document.getElementById('storyRecord');
+  const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  const SERIF = 'Georgia, "Times New Roman", serif';
+  const COIN = { bronze: ['#e0a96d', '#8a5a2b'], silver: ['#eef2f7', '#94a1af'], gold: ['#ffe9a8', '#b8860b'], diamond: ['#bdf3fd', '#818cf8'] };
+
+  let sMajor = 0, sScene = 0, sT = 0, sPlaying = false, sLast = 0, sScenes = [];
+  let sRecording = false, sMedia = null, sChunks = [], sRaf = 0;
+
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0';
+  document.body.appendChild(probe);
+  function rgb(c) {
+    probe.style.color = '';
+    probe.style.color = c;
+    const m = getComputedStyle(probe).color.match(/[0-9.]+/g);
+    return m ? [Number(m[0]), Number(m[1]), Number(m[2])] : [255, 255, 255];
+  }
+  function rgba(c, a) { const p = rgb(c); return 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + a + ')'; }
+  function mix(c1, c2, k) {
+    const a = rgb(c1), b = rgb(c2);
+    return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ')';
+  }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function ease(x) { x = clamp01(x); return 1 - Math.pow(1 - x, 3); }
+  function W() { return storyCanvas.clientWidth; }
+  function H() { return storyCanvas.clientHeight; }
+  function roundRect(x, y, w, h, r) {
+    storyCtx.beginPath();
+    storyCtx.moveTo(x + r, y);
+    storyCtx.arcTo(x + w, y, x + w, y + h, r);
+    storyCtx.arcTo(x + w, y + h, x, y + h, r);
+    storyCtx.arcTo(x, y + h, x, y, r);
+    storyCtx.arcTo(x, y, x + w, y, r);
+    storyCtx.closePath();
+  }
+  function shapePath(shape, x, y, w, h) {
+    const P = {
+      hex: [[.25, .04], [.75, .04], [1, .5], [.75, .96], [.25, .96], [0, .5]],
+      diamond: [[.5, 0], [1, .5], [.5, 1], [0, .5]],
+      octagon: [[.3, 0], [.7, 0], [1, .3], [1, .7], [.7, 1], [.3, 1], [0, .7], [0, .3]],
+      shield: [[0, 0], [1, 0], [1, .55], [.5, 1], [0, .55]],
+    };
+    storyCtx.beginPath();
+    if (shape === 'circle') { storyCtx.arc(x + w / 2, y + h / 2, w / 2, 0, Math.PI * 2); return; }
+    if (shape === 'squircle') { roundRect(x, y, w, h, Math.min(w, h) * .24); return; }
+    const pts = P[shape] || P.hex;
+    pts.forEach((pt, i) => {
+      const X = x + pt[0] * w, Y = y + pt[1] * h;
+      if (i) storyCtx.lineTo(X, Y); else storyCtx.moveTo(X, Y);
+    });
+    storyCtx.closePath();
+  }
+  function spaced(str, x, y, spacing, align) {
+    const chars = String(str).split('');
+    let total = 0;
+    for (const ch of chars) total += storyCtx.measureText(ch).width + spacing;
+    total -= spacing;
+    let cx = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+    for (const ch of chars) {
+      storyCtx.fillText(ch, cx, y);
+      cx += storyCtx.measureText(ch).width + spacing;
+    }
+  }
+  function text(str, x, y, font, color, align, spacing) {
+    storyCtx.font = font;
+    storyCtx.fillStyle = color;
+    storyCtx.textBaseline = 'middle';
+    storyCtx.textAlign = 'left';
+    if (spacing) spaced(str, x, y, spacing, align || 'left');
+    else { storyCtx.textAlign = align || 'left'; storyCtx.fillText(str, x, y); }
+  }
+  function clipText(str, maxW) {
+    let out = str;
+    while (out.length > 1 && storyCtx.measureText(out).width > maxW) out = out.slice(0, -1);
+    return out === str ? str : out + '…';
+  }
+
+  function buildScenes(m) {
+    const list = [{ kind: 'title', dur: 3 }];
+    m.stages.forEach((s) => list.push({ kind: 'stage', data: s, dur: 2.2 + s.picks.length * .26 + 1 }));
+    if (m.playoffs.length) list.push({ kind: 'playoffs', data: m.playoffs, dur: 2 + m.playoffs.length * .32 + 1 });
+    list.push({ kind: 'summary', dur: 3.6 });
+    return list;
+  }
+
+  function drawBg(m) {
+    const w = W(), h = H();
+    storyCtx.globalAlpha = 1;
+    storyCtx.fillStyle = '#05070b';
+    storyCtx.fillRect(0, 0, w, h);
+    const g = storyCtx.createRadialGradient(w / 2, h * 1.15, 40, w / 2, h * 1.15, h * 1.5);
+    g.addColorStop(0, rgba(m.accent, .22));
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    storyCtx.fillStyle = g;
+    storyCtx.fillRect(0, 0, w, h);
+    storyCtx.save();
+    storyCtx.translate(w / 2, h * 1.2);
+    for (let i = 0; i < 60; i += 2) {
+      storyCtx.beginPath();
+      storyCtx.moveTo(0, 0);
+      storyCtx.arc(0, 0, h * 1.8, (i / 60) * Math.PI * 2, ((i + 1) / 60) * Math.PI * 2);
+      storyCtx.closePath();
+      storyCtx.fillStyle = rgba(m.accent, .05);
+      storyCtx.fill();
+    }
+    storyCtx.restore();
+    const v = storyCtx.createRadialGradient(w / 2, h / 2, h * .3, w / 2, h / 2, h * .95);
+    v.addColorStop(0, 'rgba(0,0,0,0)');
+    v.addColorStop(1, 'rgba(0,0,0,.55)');
+    storyCtx.fillStyle = v;
+    storyCtx.fillRect(0, 0, w, h);
+  }
+
+  function drawMedal(m, x, y, size, scale) {
+    const half = size / 2;
+    storyCtx.save();
+    storyCtx.translate(x, y);
+    storyCtx.scale(scale, scale);
+    const glow = storyCtx.createRadialGradient(0, 0, 6, 0, 0, size * 1.4);
+    glow.addColorStop(0, rgba(m.accent, .4));
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    storyCtx.fillStyle = glow;
+    storyCtx.beginPath(); storyCtx.arc(0, 0, size * 1.4, 0, Math.PI * 2); storyCtx.fill();
+    const metal = m.coinTier ? COIN[m.coinTier] : [m.accent, m.accent2];
+    const g = storyCtx.createLinearGradient(-half, -half, half, half);
+    g.addColorStop(0, metal[0]);
+    g.addColorStop(1, metal[1]);
+    shapePath(m.shape, -half, -half, size, size);
+    storyCtx.fillStyle = g;
+    storyCtx.fill();
+    const inset = size * .15;
+    shapePath(m.shape, -half + inset, -half + inset, size - inset * 2, size - inset * 2);
+    storyCtx.fillStyle = mix('#06080d', m.accent, .18);
+    storyCtx.fill();
+    storyCtx.fillStyle = m.accent;
+    storyCtx.font = '800 ' + Math.round(size * .22) + 'px ' + SANS;
+    storyCtx.textAlign = 'center';
+    storyCtx.textBaseline = 'middle';
+    storyCtx.fillText(m.mark || '', 0, 1);
+    storyCtx.restore();
+  }
+
+  function drawTitle(m, t) {
+    const w = W(), h = H();
+    const a = ease(t / .7);
+    drawMedal(m, w / 2, h * .32, 120, .6 + .4 * a);
+    storyCtx.globalAlpha = a;
+    text('VIEWER PASS', w / 2, h * .5, '500 12px ' + SERIF, rgba(m.accent, .9), 'center', 5);
+    text((m.city + ' ' + m.year).toUpperCase(), w / 2, h * .58, '800 34px ' + SANS, '#e7ecf3', 'center');
+    text("YOUR PICK'EM STORY", w / 2, h * .65, '700 12px ' + SANS, 'rgb(139,149,166)', 'center', 4);
+  }
+
+  function drawStage(m, stage, t) {
+    const w = W(), h = H();
+    storyCtx.globalAlpha = ease(t / .5);
+    text(stage.name.toUpperCase() + '  ·  ' + stage.date, w / 2, h * .12, '600 12px ' + SANS, rgba(m.accent, .95), 'center', 3);
+    storyCtx.globalAlpha = 1;
+
+    const n = stage.picks.length;
+    const cols = n > 8 ? 2 : 1;
+    const rows = Math.ceil(n / cols);
+    const cellW = Math.min(340, (w - 80) / cols - 14);
+    const cellH = Math.min(38, (h * .56) / rows - 8);
+    const gap = 10;
+    const gridW = cols * cellW + (cols - 1) * gap;
+    const x0 = (w - gridW) / 2;
+    const y0 = h * .2;
+    let correct = 0;
+
+    stage.picks.forEach((p, i) => {
+      const col = Math.floor(i / rows);
+      const row = i % rows;
+      const x = x0 + col * (cellW + gap);
+      const y = y0 + row * (cellH + gap);
+      const inT = ease((t - .5 - i * .1) / .45);
+      if (inT <= 0) return;
+      const stT = ease((t - 1.7 - i * .12) / .3);
+      if (stT > 0 && p.status === 'hit') correct += stT;
+      storyCtx.save();
+      storyCtx.globalAlpha = inT;
+      storyCtx.translate((1 - inT) * 24, 0);
+      roundRect(x, y, cellW, cellH, 8);
+      storyCtx.fillStyle = 'rgba(255,255,255,.035)';
+      storyCtx.fill();
+      storyCtx.strokeStyle = 'rgba(255,255,255,.06)';
+      storyCtx.stroke();
+      const kind = p.kind === 'advance' ? 'ADV' : p.kind === '3-0' ? '3:0' : p.kind === '0-3' ? '0:3' : String(p.kind).toUpperCase();
+      text(kind, x + 12, y + cellH / 2, '700 10px ' + SANS, rgba(m.accent, .9), 'left', 1);
+      storyCtx.font = '500 13px ' + SANS;
+      text(clipText(p.team, cellW - 110), x + 52, y + cellH / 2, '500 13px ' + SANS, '#dbe4ef', 'left');
+      if (stT > 0) {
+        const hit = p.status === 'hit';
+        const col2 = hit ? '#34d399' : p.status === 'pending' || p.status === 'unknown' ? '#fbbf24' : '#fb7185';
+        storyCtx.globalAlpha = inT * stT;
+        text(hit ? '✔' : p.status === 'pending' || p.status === 'unknown' ? '…' : '✘', x + cellW - 18, y + cellH / 2, '700 14px ' + SANS, col2, 'center');
+      }
+      storyCtx.restore();
+    });
+
+    storyCtx.globalAlpha = ease((t - 1.6) / .5);
+    text(Math.round(correct) + ' / ' + n + ' correct', w / 2, h * .9, '700 18px ' + SANS, '#e7ecf3', 'center');
+  }
+
+  function drawPlayoffs(m, picks, t) {
+    const w = W(), h = H();
+    storyCtx.globalAlpha = ease(t / .5);
+    text('PLAYOFFS', w / 2, h * .12, '800 12px ' + SANS, rgba(m.accent, .95), 'center', 5);
+    storyCtx.globalAlpha = 1;
+    const rowH = Math.min(44, (h * .62) / picks.length);
+    const x = w / 2 - 260;
+    const y0 = h * .18;
+    picks.forEach((p, i) => {
+      const inT = ease((t - .4 - i * .22) / .45);
+      if (inT <= 0) return;
+      const stT = ease((t - 1.6 - i * .22) / .3);
+      storyCtx.save();
+      storyCtx.globalAlpha = inT;
+      storyCtx.translate((1 - inT) * 24, 0);
+      roundRect(x, y0 + i * rowH, 520, rowH - 8, 8);
+      storyCtx.fillStyle = 'rgba(255,255,255,.035)';
+      storyCtx.fill();
+      storyCtx.strokeStyle = 'rgba(255,255,255,.06)';
+      storyCtx.stroke();
+      text(p.label, x + 14, y0 + i * rowH + (rowH - 8) / 2, '700 10px ' + SANS, rgba(m.accent, .85), 'left', 1);
+      text(p.team, x + 92, y0 + i * rowH + (rowH - 8) / 2, '600 14px ' + SANS, '#dbe4ef', 'left');
+      if (stT > 0) {
+        storyCtx.globalAlpha = inT * stT;
+        const hit = p.status === 'hit';
+        const col = hit ? '#34d399' : p.status === 'pending' ? '#fbbf24' : '#fb7185';
+        text(hit ? '✔' : p.status === 'pending' ? '…' : '✘', x + 500, y0 + i * rowH + (rowH - 8) / 2, '700 15px ' + SANS, col, 'center');
+      }
+      storyCtx.restore();
+    });
+  }
+
+  function drawSummary(m, t) {
+    const w = W(), h = H();
+    const a = ease(t / .6);
+    drawMedal(m, w / 2, h * .3, 120, .7 + .3 * a);
+    storyCtx.globalAlpha = a;
+    text(String(m.hit), w / 2, h * .5, '800 56px ' + SANS, '#e7ecf3', 'center');
+    text('CORRECT PICKS', w / 2, h * .57, '700 12px ' + SANS, 'rgb(139,149,166)', 'center', 4);
+    if (m.accuracy !== null) text(m.accuracy + '% accuracy', w / 2, h * .64, '600 15px ' + SANS, rgba(m.accent, .95), 'center');
+    if (m.coinTier) text(m.coinTier.toUpperCase() + ' COIN', w / 2, h * .7, '700 12px ' + SANS, '#f5c542', 'center', 3);
+    const next = storyData[sMajor + 1];
+    text(next ? 'NEXT ▸ ' + next.city + ' ' + next.year : 'THE END', w / 2, h * .82, '600 12px ' + SANS, 'rgb(90,100,116)', 'center', 3);
+  }
+
+  function draw() {
+    const m = storyData[sMajor];
+    if (!m || !sScenes.length) return;
+    const sc = sScenes[sScene];
+    if (!sc) return;
+    drawBg(m);
+    if (sc.kind === 'title') drawTitle(m, sT);
+    else if (sc.kind === 'stage') drawStage(m, sc.data, sT);
+    else if (sc.kind === 'playoffs') drawPlayoffs(m, sc.data, sT);
+    else drawSummary(m, sT);
+    storyCtx.globalAlpha = 1;
+    const total = sScenes.reduce((n, s) => n + s.dur, 0);
+    const done = sScenes.slice(0, sScene).reduce((n, s) => n + s.dur, 0) + Math.min(sT, sc.dur);
+    storyBar.style.width = (100 * done / total) + '%';
+    const md = storyData[sMajor];
+    storyCaption.textContent = '#' + (sMajor + 1) + '  ' + md.city + ' ' + md.year;
+  }
+
+  function resizeStory() {
+    const dpr = window.devicePixelRatio || 1;
+    storyCanvas.width = Math.round(storyEl.clientWidth * dpr);
+    storyCanvas.height = Math.round(storyEl.clientHeight * dpr);
+    storyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function loadMajor() {
+    sScenes = buildScenes(storyData[sMajor]);
+    sScene = 0;
+    sT = 0;
+  }
+
+  function openStory(index) {
+    if (!storyData.length) return;
+    sMajor = Math.max(0, Math.min(storyData.length - 1, index));
+    loadMajor();
+    storyEl.classList.add('open');
+    storyEl.setAttribute('aria-hidden', 'false');
+    resizeStory();
+    sPlaying = true;
+    storyPlayBtn.textContent = '❚❚';
+    sLast = 0;
+    cancelAnimationFrame(sRaf);
+    sRaf = requestAnimationFrame(tick);
+  }
+
+  function closeStory() {
+    storyEl.classList.remove('open');
+    storyEl.setAttribute('aria-hidden', 'true');
+    sPlaying = false;
+    cancelAnimationFrame(sRaf);
+    sRaf = 0;
+    if (sRecording && sMedia) stopRecording();
+  }
+
+  function tick(ts) {
+    if (!storyEl.classList.contains('open')) return;
+    const dt = sLast ? Math.min((ts - sLast) / 1000, .05) : 0;
+    sLast = ts;
+    if (sPlaying) {
+      sT += dt;
+      const sc = sScenes[sScene];
+      if (sc && sT >= sc.dur) {
+        if (sScene < sScenes.length - 1) { sScene++; sT = 0; }
+        else {
+          sT = sc.dur;
+          sPlaying = false;
+          storyPlayBtn.textContent = '▶';
+          if (sRecording) stopRecording();
+        }
+      }
+    }
+    draw();
+    sRaf = requestAnimationFrame(tick);
+  }
+
+  function goScene(delta) {
+    sPlaying = false;
+    storyPlayBtn.textContent = '▶';
+    if (delta < 0 && sScene === 0 && sMajor > 0) {
+      sMajor--;
+      loadMajor();
+      sScene = sScenes.length - 1;
+      sT = 0;
+    } else if (delta > 0 && sScene === sScenes.length - 1 && sMajor < storyData.length - 1) {
+      sMajor++;
+      loadMajor();
+    } else {
+      sScene = Math.max(0, Math.min(sScenes.length - 1, sScene + delta));
+      sT = 0;
+    }
+    draw();
+  }
+
+  function startRecording() {
+    if (sRecording) return;
+    if (!storyCanvas.captureStream || !window.MediaRecorder) {
+      storyHint.textContent = 'recording is not supported in this browser';
+      return;
+    }
+    const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+    const mime = types.find((x) => MediaRecorder.isTypeSupported(x));
+    if (!mime) { storyHint.textContent = 'recording is not supported in this browser'; return; }
+    sChunks = [];
+    sMedia = new MediaRecorder(storyCanvas.captureStream(30), { mimeType: mime, videoBitsPerSecond: 9000000 });
+    sMedia.ondataavailable = (e) => { if (e.data.size) sChunks.push(e.data); };
+    sMedia.onstop = () => {
+      const blob = new Blob(sChunks, { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const md = storyData[sMajor];
+      a.download = 'pickem-story-' + (md.city || 'major').toLowerCase() + '-' + md.year + (mime.indexOf('mp4') >= 0 ? '.mp4' : '.webm');
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+      storyRecordBtn.textContent = '⏺ record';
+      storyHint.textContent = 'video saved';
+    };
+    sScene = 0;
+    sT = 0;
+    sPlaying = true;
+    storyPlayBtn.textContent = '❚❚';
+    sRecording = true;
+    storyRecordBtn.textContent = '⏺ recording…';
+    storyHint.textContent = 'recording the story…';
+    sMedia.start(250);
+  }
+
+  function stopRecording() {
+    if (!sRecording) return;
+    sRecording = false;
+    setTimeout(() => { if (sMedia && sMedia.state !== 'inactive') sMedia.stop(); }, 350);
+  }
+
+  document.querySelectorAll('.story-btn').forEach((b) => b.addEventListener('click', () => openStory(Number(b.dataset.story))));
+  const storyAllBtn = document.getElementById('storyAll');
+  if (storyAllBtn) storyAllBtn.addEventListener('click', () => openStory(0));
+  document.getElementById('storyClose').addEventListener('click', closeStory);
+  storyPlayBtn.addEventListener('click', () => {
+    sPlaying = !sPlaying;
+    storyPlayBtn.textContent = sPlaying ? '❚❚' : '▶';
+  });
+  document.getElementById('storyNext').addEventListener('click', () => goScene(1));
+  document.getElementById('storyPrev').addEventListener('click', () => goScene(-1));
+  storyRecordBtn.addEventListener('click', startRecording);
+  window.addEventListener('resize', () => { if (storyEl.classList.contains('open')) resizeStory(); });
+  document.addEventListener('keydown', (e) => {
+    if (!storyEl.classList.contains('open')) return;
+    if (e.key === 'Escape') closeStory();
+    else if (e.key === ' ') {
+      e.preventDefault();
+      sPlaying = !sPlaying;
+      storyPlayBtn.textContent = sPlaying ? '❚❚' : '▶';
+    } else if (e.key === 'ArrowRight') goScene(1);
+    else if (e.key === 'ArrowLeft') goScene(-1);
+  });
 </script>
 </body>
 </html>`;
