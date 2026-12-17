@@ -192,6 +192,46 @@ function renderViewer(data) {
     return t;
   }
 
+  // Full match list of a Major (fetch_matches.js), if available.
+  function matchesFor(eventName) {
+    const major = findMajor(eventName);
+    if (!major || !major.matches) return null;
+    const file = path.join(BASE, major.matches);
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+  }
+
+  // Decisive matches of one Swiss stage (qualification / elimination),
+  // preferring the ones that involve the user's own picks.
+  function decisiveMatchesFor(all, stageIdx, picks) {
+    const stageNames = [...new Set(all.map((m) => m.stage))].filter((n) => !/playoff/i.test(n));
+    const name = stageNames[stageIdx];
+    if (!name) return null;
+    const rec = {};
+    const decisive = [];
+    for (const m of all.filter((x) => x.stage === name)) {
+      const win = m.score1 > m.score2 ? m.team1 : m.team2;
+      const lose = win === m.team1 ? m.team2 : m.team1;
+      const sWin = Math.max(m.score1, m.score2);
+      const sLose = Math.min(m.score1, m.score2);
+      rec[win] = rec[win] || [0, 0];
+      rec[lose] = rec[lose] || [0, 0];
+      rec[win][0]++;
+      rec[lose][1]++;
+      const q = rec[win][0] === 3;
+      const e = rec[lose][1] === 3;
+      if (q || e) decisive.push({ win, lose, sWin, sLose, q, e });
+    }
+    const picked = picks.map((p) => canon(p.team));
+    const isMine = (t) => picked.some((p) => p === canon(t) || p.startsWith(canon(t)) || canon(t).startsWith(p));
+    const mine = decisive.filter((d) => isMine(d.win) || isMine(d.lose));
+    const chosen = (mine.length ? mine : decisive.filter((d) => d.q && d.e)).slice(0, 5);
+    return chosen.map((d) => ({
+      line: d.win + ' ' + d.sWin + '-' + d.sLose + ' ' + d.lose,
+      tag: d.q && d.e ? 'decider' : d.q ? 'qualified' : 'eliminated',
+      mine: isMine(d.lose) ? 'you had ' + d.lose : isMine(d.win) ? 'you had ' + d.win : '',
+    }));
+  }
+
   // Rendered counts: "wasted" shows as a miss, unknown as pending.
   function summarize(list) {
     const t = tally(list);
@@ -336,6 +376,7 @@ function renderViewer(data) {
   for (const ev of data.events) {
     const resultsFile = findResultsFile(ev.event);
     const results = resultsFile ? JSON.parse(fs.readFileSync(resultsFile, 'utf8')) : null;
+    const allMatches = matchesFor(ev.event);
     const { stageGroups, playoffGroups } = eventParts(ev);
     const po = playoffFor(ev.event);
     const layout = layouts[ev.event] || null;
@@ -379,6 +420,7 @@ function renderViewer(data) {
         pointsPerPick,
         hits: picks.filter((p) => p.status === 'hit').length,
         field: bucket ? fieldForStage(bucket, n30, nAdv, n03, picks.filter((p) => p.status === 'hit').length) : null,
+        matches: allMatches ? decisiveMatchesFor(allMatches, i, picks) : null,
       };
     });
 
@@ -597,6 +639,7 @@ function renderViewer(data) {
         date: s.submitted.replace(' GMT', ' UTC').slice(0, 10),
         picks: s.picks.map((p) => ({ team: p.team, kind: p.kind, status: p.status })),
         field: s.field,
+        matches: s.matches,
       })),
       playoffs: poData.map((p) => ({ label: p.label, team: p.team, status: p.status })),
       moments,
@@ -1308,6 +1351,9 @@ ${souvenirSection}
     const list = [{ kind: 'title', dur: 3 }];
     m.stages.forEach((s, i) => {
       list.push({ kind: 'stage', data: s, dur: 2.8 + s.picks.length * .26 + 1.6 });
+      if (s.matches && s.matches.length) {
+        list.push({ kind: 'matches', data: s.matches, dur: 2.2 + s.matches.length * .5 + 1 });
+      }
       (m.moments || []).filter((mo) => mo.afterStage === i).forEach((mo) => list.push({ kind: 'moment', data: mo, dur: 3.6 }));
     });
     if (m.playoffs.length) {
@@ -1512,6 +1558,35 @@ ${souvenirSection}
     });
   }
 
+  function drawMatches(m, rows, t) {
+    const w = W(), h = H();
+    storyCtx.globalAlpha = ease(t / .5);
+    text('THE MATCHES THAT MATTERED', w / 2, h * .14, '800 12px ' + SANS, rgba(m.accent, .95), 'center', 4);
+    storyCtx.globalAlpha = 1;
+    const rowH = Math.min(54, (h * .6) / rows.length);
+    const x = w / 2 - 280;
+    const y0 = h * .26;
+    rows.forEach((r, i) => {
+      const inT = ease((t - .4 - i * .3) / .45);
+      if (inT <= 0) return;
+      storyCtx.save();
+      storyCtx.globalAlpha = inT;
+      storyCtx.translate((1 - inT) * 24, 0);
+      roundRect(x, y0 + i * rowH, 560, rowH - 8, 8);
+      storyCtx.fillStyle = 'rgba(255,255,255,.035)';
+      storyCtx.fill();
+      storyCtx.strokeStyle = 'rgba(255,255,255,.06)';
+      storyCtx.stroke();
+      const mid = y0 + i * rowH + (rowH - 8) / 2;
+      const tagCol = r.tag === 'qualified' ? '#34d399' : r.tag === 'eliminated' ? '#fb7185' : '#fbbf24';
+      text(r.tag.toUpperCase(), x + 14, mid, '700 9px ' + SANS, tagCol, 'left', 1);
+      storyCtx.font = '600 14px ' + SANS;
+      text(clipText(r.line, r.mine ? 270 : 420), x + 112, mid, '600 14px ' + SANS, '#dbe4ef', 'left');
+      if (r.mine) text(r.mine, x + 548, mid, '500 10px ' + SANS, 'rgb(139,149,166)', 'right');
+      storyCtx.restore();
+    });
+  }
+
   function drawMoment(m, mo, t) {
     const w = W(), h = H();
     const a = ease(t / .6);
@@ -1562,6 +1637,7 @@ ${souvenirSection}
     if (sc.kind === 'title') drawTitle(m, sT);
     else if (sc.kind === 'stage') drawStage(m, sc.data, sT);
     else if (sc.kind === 'playoffs') drawPlayoffs(m, sc.data, sT);
+    else if (sc.kind === 'matches') drawMatches(m, sc.data, sT);
     else if (sc.kind === 'moment') drawMoment(m, sc.data, sT);
     else if (sc.kind === 'epilogue') drawEpilogue(m, sT);
     else drawSummary(m, sT);

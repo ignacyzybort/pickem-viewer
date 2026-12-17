@@ -28,9 +28,10 @@ const majors = [
     label: 'StarLadder Budapest 2025',
     match: ['budapest', '2025'],
     results: 'data/results/results_StarLadder_Budapest_Major_2025.json',
+    matches: 'data/matches/budapest2025.json',
   },
-  { id: 'cologne2026', label: 'IEM Cologne 2026', match: ['cologne', '2026'], results: 'data/results/results_IEM_Cologne_Major_2026.json' },
-  { id: 'singapore2026', label: 'PGL Singapore 2026', match: ['singapore', '2026'], results: 'data/results/results_singapore2026.json' },
+  { id: 'cologne2026', label: 'IEM Cologne 2026', match: ['cologne', '2026'], results: 'data/results/results_IEM_Cologne_Major_2026.json', matches: 'data/matches/cologne2026.json' },
+  { id: 'singapore2026', label: 'PGL Singapore 2026', match: ['singapore', '2026'], results: 'data/results/results_singapore2026.json', matches: 'data/matches/singapore2026.json' },
 ];
 
 function findMajor(eventName) {

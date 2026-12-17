@@ -1,0 +1,858 @@
+[
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "M80",
+    "score1": 1,
+    "team2": "Lynn Vision",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "SINNERS",
+    "score1": 0,
+    "team2": "FlyQuest",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "B8",
+    "score1": 1,
+    "team2": "TYLOO",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "MIBR",
+    "score1": 0,
+    "team2": "THUNDER dOWNUNDER",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "GamerLegion",
+    "score1": 1,
+    "team2": "NRG",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "HEROIC",
+    "score1": 0,
+    "team2": "Sharks",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "BetBoom",
+    "score1": 1,
+    "team2": "Gaimin Gladiators",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "BIG",
+    "score1": 0,
+    "team2": "Liquid",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "B8",
+    "score1": 1,
+    "team2": "THUNDER dOWNUNDER",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "GamerLegion",
+    "score1": 1,
+    "team2": "FlyQuest",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "M80",
+    "score1": 1,
+    "team2": "Sharks",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "BetBoom",
+    "score1": 1,
+    "team2": "Liquid",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "HEROIC",
+    "score1": 0,
+    "team2": "Lynn Vision",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "MIBR",
+    "score1": 1,
+    "team2": "TYLOO",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "SINNERS",
+    "score1": 0,
+    "team2": "NRG",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "BIG",
+    "score1": 1,
+    "team2": "Gaimin Gladiators",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "GamerLegion",
+    "score1": 0,
+    "team2": "BetBoom",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "M80",
+    "score1": 0,
+    "team2": "B8",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "NRG",
+    "score1": 1,
+    "team2": "FlyQuest",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "Sharks",
+    "score1": 0,
+    "team2": "Lynn Vision",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "Liquid",
+    "score1": 0,
+    "team2": "MIBR",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "THUNDER dOWNUNDER",
+    "score1": 0,
+    "team2": "BIG",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "TYLOO",
+    "score1": 2,
+    "team2": "SINNERS",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "Gaimin Gladiators",
+    "score1": 0,
+    "team2": "HEROIC",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "GamerLegion",
+    "score1": 2,
+    "team2": "BIG",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "MIBR",
+    "score1": 2,
+    "team2": "Lynn Vision",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "M80",
+    "score1": 2,
+    "team2": "NRG",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "THUNDER dOWNUNDER",
+    "score1": 0,
+    "team2": "FlyQuest",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "TYLOO",
+    "score1": 2,
+    "team2": "Sharks",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "Liquid",
+    "score1": 2,
+    "team2": "HEROIC",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 5",
+    "team1": "TYLOO",
+    "score1": 2,
+    "team2": "Lynn Vision",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 5",
+    "team1": "Liquid",
+    "score1": 0,
+    "team2": "FlyQuest",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 5",
+    "team1": "NRG",
+    "score1": 1,
+    "team2": "BIG",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "Astralis",
+    "score1": 1,
+    "team2": "GamerLegion",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "9z",
+    "score1": 1,
+    "team2": "FlyQuest",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "FUT",
+    "score1": 1,
+    "team2": "B8",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "paiN",
+    "score1": 0,
+    "team2": "TYLOO",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "G2",
+    "score1": 1,
+    "team2": "M80",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "Monte",
+    "score1": 1,
+    "team2": "BIG",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "Spirit",
+    "score1": 1,
+    "team2": "BetBoom",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "Legacy",
+    "score1": 0,
+    "team2": "MIBR",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "FUT",
+    "score1": 1,
+    "team2": "TYLOO",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "Astralis",
+    "score1": 0,
+    "team2": "9z",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "G2",
+    "score1": 1,
+    "team2": "Monte",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "Spirit",
+    "score1": 1,
+    "team2": "MIBR",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "paiN",
+    "score1": 0,
+    "team2": "BIG",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "BetBoom",
+    "score1": 1,
+    "team2": "GamerLegion",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "Legacy",
+    "score1": 1,
+    "team2": "FlyQuest",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "B8",
+    "score1": 0,
+    "team2": "M80",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "G2",
+    "score1": 1,
+    "team2": "FUT",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "Spirit",
+    "score1": 2,
+    "team2": "9z",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "Monte",
+    "score1": 1,
+    "team2": "Legacy",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "Astralis",
+    "score1": 0,
+    "team2": "TYLOO",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "BetBoom",
+    "score1": 1,
+    "team2": "M80",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "MIBR",
+    "score1": 0,
+    "team2": "BIG",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "B8",
+    "score1": 2,
+    "team2": "GamerLegion",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "FlyQuest",
+    "score1": 0,
+    "team2": "paiN",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "Monte",
+    "score1": 1,
+    "team2": "BetBoom",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "TYLOO",
+    "score1": 0,
+    "team2": "9z",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "G2",
+    "score1": 2,
+    "team2": "BIG",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "Astralis",
+    "score1": 0,
+    "team2": "paiN",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "MIBR",
+    "score1": 1,
+    "team2": "B8",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "M80",
+    "score1": 0,
+    "team2": "Legacy",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 5",
+    "team1": "Monte",
+    "score1": 2,
+    "team2": "paiN",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 5",
+    "team1": "Legacy",
+    "score1": 2,
+    "team2": "TYLOO",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 5",
+    "team1": "BIG",
+    "score1": 1,
+    "team2": "B8",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "PARIVISION",
+    "score1": 1,
+    "team2": "9z",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "The MongolZ",
+    "score1": 1,
+    "team2": "BetBoom",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Vitality",
+    "score1": 2,
+    "team2": "FUT",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "MOUZ",
+    "score1": 2,
+    "team2": "Legacy",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Falcons",
+    "score1": 2,
+    "team2": "G2",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "FURIA",
+    "score1": 2,
+    "team2": "B8",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Natus Vincere",
+    "score1": 0,
+    "team2": "Spirit",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Aurora",
+    "score1": 2,
+    "team2": "Monte",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "FURIA",
+    "score1": 2,
+    "team2": "MOUZ",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Falcons",
+    "score1": 0,
+    "team2": "BetBoom",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Aurora",
+    "score1": 1,
+    "team2": "Spirit",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Vitality",
+    "score1": 1,
+    "team2": "9z",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "The MongolZ",
+    "score1": 2,
+    "team2": "B8",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "FUT",
+    "score1": 1,
+    "team2": "G2",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "PARIVISION",
+    "score1": 1,
+    "team2": "Monte",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Natus Vincere",
+    "score1": 2,
+    "team2": "Legacy",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "BetBoom",
+    "score1": 0,
+    "team2": "FURIA",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Spirit",
+    "score1": 2,
+    "team2": "9z",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Natus Vincere",
+    "score1": 2,
+    "team2": "The MongolZ",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Falcons",
+    "score1": 2,
+    "team2": "Monte",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Aurora",
+    "score1": 2,
+    "team2": "G2",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Vitality",
+    "score1": 2,
+    "team2": "MOUZ",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "B8",
+    "score1": 1,
+    "team2": "FUT",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "PARIVISION",
+    "score1": 0,
+    "team2": "Legacy",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "BetBoom",
+    "score1": 0,
+    "team2": "Vitality",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "Aurora",
+    "score1": 2,
+    "team2": "9z",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "Natus Vincere",
+    "score1": 1,
+    "team2": "Falcons",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "MOUZ",
+    "score1": 1,
+    "team2": "FUT",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "The MongolZ",
+    "score1": 2,
+    "team2": "Monte",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "G2",
+    "score1": 2,
+    "team2": "Legacy",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 5",
+    "team1": "9z",
+    "score1": 2,
+    "team2": "The MongolZ",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 5",
+    "team1": "BetBoom",
+    "score1": 2,
+    "team2": "FUT",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 5",
+    "team1": "Natus Vincere",
+    "score1": 1,
+    "team2": "G2",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "Aurora",
+    "score1": 2,
+    "team2": "BetBoom",
+    "score2": 0
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "9z",
+    "score1": 1,
+    "team2": "FURIA",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "G2",
+    "score1": 1,
+    "team2": "Spirit",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "Falcons",
+    "score1": 2,
+    "team2": "Vitality",
+    "score2": 1
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Semifinals",
+    "team1": "Aurora",
+    "score1": 0,
+    "team2": "FURIA",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Semifinals",
+    "team1": "Spirit",
+    "score1": 1,
+    "team2": "Falcons",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Showmatch",
+    "team1": "Team Germany",
+    "score1": 1,
+    "team2": "Team Poland",
+    "score2": 0
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Final",
+    "team1": "Falcons",
+    "score1": 3,
+    "team2": "FURIA",
+    "score2": 0
+  }
+]

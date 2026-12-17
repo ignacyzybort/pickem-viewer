@@ -1,0 +1,858 @@
+[
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "HEROIC",
+    "score1": 0,
+    "team2": "Imperial",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "9z",
+    "score1": 0,
+    "team2": "Lynn Vision",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "Ninjas in Pyjamas",
+    "score1": 1,
+    "team2": "M80",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "100 Thieves",
+    "score1": 1,
+    "team2": "Chinggis Warriors",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "Liquid",
+    "score1": 1,
+    "team2": "GOSH",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "PVISION",
+    "score1": 1,
+    "team2": "DENDELE",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "FaZe",
+    "score1": 0,
+    "team2": "Wildcard",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 1",
+    "team1": "Eternal Fire",
+    "score1": 0,
+    "team2": "FlyQuest",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "Ninjas in Pyjamas",
+    "score1": 1,
+    "team2": "Lynn Vision",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "100 Thieves",
+    "score1": 0,
+    "team2": "Imperial",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "PVISION",
+    "score1": 0,
+    "team2": "FlyQuest",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "Liquid",
+    "score1": 1,
+    "team2": "Wildcard",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "HEROIC",
+    "score1": 1,
+    "team2": "Chinggis Warriors",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "9z",
+    "score1": 0,
+    "team2": "M80",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "Eternal Fire",
+    "score1": 1,
+    "team2": "DENDELE",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 2",
+    "team1": "FaZe",
+    "score1": 1,
+    "team2": "GOSH",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "Imperial",
+    "score1": 0,
+    "team2": "FlyQuest",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "Ninjas in Pyjamas",
+    "score1": 2,
+    "team2": "Liquid",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "HEROIC",
+    "score1": 0,
+    "team2": "M80",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "Eternal Fire",
+    "score1": 1,
+    "team2": "100 Thieves",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "PVISION",
+    "score1": 1,
+    "team2": "FaZe",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "Wildcard",
+    "score1": 0,
+    "team2": "Lynn Vision",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "9z",
+    "score1": 2,
+    "team2": "DENDELE",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 3",
+    "team1": "GOSH",
+    "score1": 1,
+    "team2": "Chinggis Warriors",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "M80",
+    "score1": 1,
+    "team2": "Eternal Fire",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "Lynn Vision",
+    "score1": 0,
+    "team2": "PVISION",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "Imperial",
+    "score1": 0,
+    "team2": "Liquid",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "HEROIC",
+    "score1": 2,
+    "team2": "FaZe",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "100 Thieves",
+    "score1": 2,
+    "team2": "9z",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 4",
+    "team1": "Wildcard",
+    "score1": 2,
+    "team2": "Chinggis Warriors",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 5",
+    "team1": "Lynn Vision",
+    "score1": 2,
+    "team2": "HEROIC",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 5",
+    "team1": "Imperial",
+    "score1": 2,
+    "team2": "Wildcard",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 1",
+    "round": "Round 5",
+    "team1": "M80",
+    "score1": 1,
+    "team2": "100 Thieves",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "FUT",
+    "score1": 1,
+    "team2": "FlyQuest",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "The MongolZ",
+    "score1": 1,
+    "team2": "Lynn Vision",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "Astralis",
+    "score1": 1,
+    "team2": "Imperial",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "Nemiga",
+    "score1": 0,
+    "team2": "Ninjas in Pyjamas",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "G2",
+    "score1": 1,
+    "team2": "Liquid",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "THE ONE",
+    "score1": 1,
+    "team2": "Eternal Fire",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "Natus Vincere",
+    "score1": 1,
+    "team2": "PVISION",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 1",
+    "team1": "MIBR",
+    "score1": 0,
+    "team2": "100 Thieves",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "G2",
+    "score1": 1,
+    "team2": "Ninjas in Pyjamas",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "THE ONE",
+    "score1": 1,
+    "team2": "The MongolZ",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "FUT",
+    "score1": 1,
+    "team2": "100 Thieves",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "Natus Vincere",
+    "score1": 0,
+    "team2": "Astralis",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "Nemiga",
+    "score1": 1,
+    "team2": "Lynn Vision",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "Liquid",
+    "score1": 1,
+    "team2": "Eternal Fire",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "MIBR",
+    "score1": 1,
+    "team2": "Imperial",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 2",
+    "team1": "FlyQuest",
+    "score1": 1,
+    "team2": "PVISION",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "G2",
+    "score1": 2,
+    "team2": "THE ONE",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "FUT",
+    "score1": 2,
+    "team2": "Astralis",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "100 Thieves",
+    "score1": 0,
+    "team2": "Nemiga",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "Ninjas in Pyjamas",
+    "score1": 1,
+    "team2": "MIBR",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "Natus Vincere",
+    "score1": 1,
+    "team2": "Liquid",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "The MongolZ",
+    "score1": 1,
+    "team2": "FlyQuest",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "Eternal Fire",
+    "score1": 2,
+    "team2": "Lynn Vision",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 3",
+    "team1": "Imperial",
+    "score1": 1,
+    "team2": "PVISION",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "THE ONE",
+    "score1": 2,
+    "team2": "Nemiga",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "Astralis",
+    "score1": 2,
+    "team2": "The MongolZ",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "Ninjas in Pyjamas",
+    "score1": 2,
+    "team2": "Natus Vincere",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "Liquid",
+    "score1": 0,
+    "team2": "MIBR",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "FlyQuest",
+    "score1": 2,
+    "team2": "Eternal Fire",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 4",
+    "team1": "100 Thieves",
+    "score1": 2,
+    "team2": "PVISION",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 5",
+    "team1": "Nemiga",
+    "score1": 2,
+    "team2": "MIBR",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 5",
+    "team1": "100 Thieves",
+    "score1": 2,
+    "team2": "FlyQuest",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 2",
+    "round": "Round 5",
+    "team1": "The MongolZ",
+    "score1": 1,
+    "team2": "Natus Vincere",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Falcons",
+    "score1": 2,
+    "team2": "100 Thieves",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "BB Team",
+    "score1": 1,
+    "team2": "Nemiga",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Spirit",
+    "score1": 2,
+    "team2": "Astralis",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "MOUZ",
+    "score1": 0,
+    "team2": "FUT",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Vitality",
+    "score1": 1,
+    "team2": "G2",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Legacy",
+    "score1": 0,
+    "team2": "Natus Vincere",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "FURIA",
+    "score1": 2,
+    "team2": "Ninjas in Pyjamas",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 1",
+    "team1": "Aurora",
+    "score1": 0,
+    "team2": "THE ONE",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Spirit",
+    "score1": 2,
+    "team2": "Nemiga",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "FUT",
+    "score1": 2,
+    "team2": "G2",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Falcons",
+    "score1": 0,
+    "team2": "THE ONE",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "FURIA",
+    "score1": 2,
+    "team2": "Natus Vincere",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "MOUZ",
+    "score1": 2,
+    "team2": "100 Thieves",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "BB Team",
+    "score1": 1,
+    "team2": "Legacy",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Vitality",
+    "score1": 2,
+    "team2": "Astralis",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 2",
+    "team1": "Aurora",
+    "score1": 1,
+    "team2": "Ninjas in Pyjamas",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "FUT",
+    "score1": 2,
+    "team2": "Spirit",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "FURIA",
+    "score1": 2,
+    "team2": "THE ONE",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "MOUZ",
+    "score1": 2,
+    "team2": "Nemiga",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "G2",
+    "score1": 2,
+    "team2": "Legacy",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Natus Vincere",
+    "score1": 1,
+    "team2": "Vitality",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Falcons",
+    "score1": 0,
+    "team2": "Ninjas in Pyjamas",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Astralis",
+    "score1": 1,
+    "team2": "BB Team",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 3",
+    "team1": "Aurora",
+    "score1": 2,
+    "team2": "100 Thieves",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "Ninjas in Pyjamas",
+    "score1": 0,
+    "team2": "Vitality",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "THE ONE",
+    "score1": 2,
+    "team2": "MOUZ",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "G2",
+    "score1": 2,
+    "team2": "Spirit",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "Nemiga",
+    "score1": 0,
+    "team2": "Legacy",
+    "score2": 2
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "Natus Vincere",
+    "score1": 2,
+    "team2": "BB Team",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 4",
+    "team1": "Aurora",
+    "score1": 2,
+    "team2": "Falcons",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 5",
+    "team1": "Ninjas in Pyjamas",
+    "score1": 2,
+    "team2": "Legacy",
+    "score2": 1
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 5",
+    "team1": "Natus Vincere",
+    "score1": 2,
+    "team2": "Aurora",
+    "score2": 0
+  },
+  {
+    "stage": "Stage 3",
+    "round": "Round 5",
+    "team1": "MOUZ",
+    "score1": 1,
+    "team2": "Spirit",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "G2",
+    "score1": 2,
+    "team2": "Ninjas in Pyjamas",
+    "score2": 0
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "FUT",
+    "score1": 0,
+    "team2": "Natus Vincere",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "Vitality",
+    "score1": 0,
+    "team2": "THE ONE",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Quarterfinals",
+    "team1": "FURIA",
+    "score1": 2,
+    "team2": "Spirit",
+    "score2": 1
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Semifinals",
+    "team1": "G2",
+    "score1": 0,
+    "team2": "Natus Vincere",
+    "score2": 2
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Semifinals",
+    "team1": "FURIA",
+    "score1": 2,
+    "team2": "THE ONE",
+    "score2": 0
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Third place decider",
+    "team1": "G2",
+    "score1": 2,
+    "team2": "THE ONE",
+    "score2": 1
+  },
+  {
+    "stage": "Playoffs stage",
+    "round": "Final",
+    "team1": "FURIA",
+    "score1": 3,
+    "team2": "Natus Vincere",
+    "score2": 1
+  }
+]
