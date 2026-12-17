@@ -466,6 +466,18 @@ function renderViewer(data) {
       moment.push({ afterStage: null, label: 'THE ONE THAT GOT AWAY', text: `You had ${finalPick.team} lifting the trophy.` });
     }
     const moments = moment.slice(0, 3);
+
+    // most confident wrong pick + perfect stages (for the career card)
+    let certainWrong = null;
+    for (const s of stageData) {
+      for (const p of s.picks) {
+        if (p.status !== 'miss' && p.status !== 'wasted') continue;
+        let sev = p.kind === '3-0' ? 2 : 1;
+        if (s.bucket && s.bucket.zeroThree.some((x) => sameTeam(x, p.team))) sev += 2;
+        if (!certainWrong || sev > certainWrong.sev) certainWrong = { team: p.team, stage: s.name, kind: p.kind, sev };
+      }
+    }
+    const perfectStages = stageData.filter((s) => s.picks.length && s.picks.every((p) => p.status === 'hit')).length;
     const fieldTotal = {
       you: stageData.reduce((n, s) => n + s.hits, 0),
       avg: Math.round(stageData.reduce((n, s) => n + (s.field ? s.field.avg : 0), 0) * 10) / 10,
@@ -666,6 +678,8 @@ function renderViewer(data) {
       playoffs: poData.map((p) => ({ label: p.label, team: p.team, status: p.status })),
       moments,
       fieldTotal,
+      certainWrong,
+      perfectStages,
     });
     const storyIndex = storyMajors.length - 1;
 
@@ -774,6 +788,12 @@ function renderViewer(data) {
   const nemeses = [...globalNemesis.values()].sort((a, b) => b.n - a.n).slice(0, 3);
   const champFinals = storyMajors.map((m) => m.playoffs.find((p) => p.label === 'Final')).filter((p) => p && p.status !== 'pending');
   const champHits = champFinals.filter((p) => p.status === 'hit').length;
+  const worstSure = storyMajors
+    .map((m) => m.certainWrong && { ...m.certainWrong, major: m })
+    .filter(Boolean)
+    .sort((a, b) => b.sev - a.sev)[0];
+  const perfectTotal = storyMajors.reduce((n, m) => n + (m.perfectStages || 0), 0);
+  const stageTotal = storyMajors.reduce((n, m) => n + m.stages.length, 0);
 
   const careerSection = storyMajors.length
     ? `<section class="major plain career">
@@ -793,6 +813,8 @@ function renderViewer(data) {
             ${worstMajor && worstMajor !== bestMajor ? `<div class="career-stat"><b>${worstMajor.accuracy}%</b><span>worst Major · ${htmlEscape(worstMajor.city)} ${worstMajor.year}</span></div>` : ''}
             ${champFinals.length ? `<div class="career-stat"><b>${champHits}/${champFinals.length}</b><span>champion calls correct</span></div>` : ''}
             ${blind ? `<div class="career-stat"><b>${htmlEscape(blind.name)}</b><span>blind spot · ${blind.hits}/${blind.picks} right</span></div>` : ''}
+            ${worstSure ? `<div class="career-stat"><b>${htmlEscape(worstSure.team)}</b><span>most certain wrong · ${htmlEscape(worstSure.kind)} pick, ${htmlEscape(worstSure.stage)}</span></div>` : ''}
+            <div class="career-stat"><b>${perfectTotal}/${stageTotal}</b><span>perfect stages</span></div>
           </div>
           ${nemeses.length ? `<h3>Nemesis board</h3>
           <div class="nemesis-list">${nemeses
@@ -1560,7 +1582,7 @@ ${souvenirSection}
       const y = y0 + row * (cellH + gap);
       const inT = ease((t - .5 - i * .1) / .45);
       if (inT <= 0) return;
-      const stT = ease((t - 1.7 - i * .12) / .3);
+      const stT = ease((t - 2.1 - i * .12) / .3); // hush before the verdict
       if (stT > 0 && p.status === 'hit') correct += stT;
       storyCtx.save();
       storyCtx.globalAlpha = inT;
@@ -1583,8 +1605,8 @@ ${souvenirSection}
       storyCtx.restore();
     });
 
-    storyCtx.globalAlpha = ease((t - 1.6) / .5);
-    text(Math.round(correct) + ' / ' + n + ' correct', w / 2, h * .785, '700 18px ' + SANS, '#e7ecf3', 'center');
+    storyCtx.globalAlpha = ease((t - 2) / .5);
+    text(Math.round(correct) + " / " + n + " correct", w / 2, h * .785, '700 18px ' + SANS, '#e7ecf3', 'center');
 
     // you vs the field vs perfect
     const f = stage.field;
@@ -1622,7 +1644,7 @@ ${souvenirSection}
     picks.forEach((p, i) => {
       const inT = ease((t - .4 - i * .22) / .45);
       if (inT <= 0) return;
-      const stT = ease((t - 1.6 - i * .22) / .3);
+      const stT = ease((t - 2 - i * .22) / .3);
       storyCtx.save();
       storyCtx.globalAlpha = inT;
       storyCtx.translate((1 - inT) * 24, 0);
@@ -1701,7 +1723,8 @@ ${souvenirSection}
     const a = ease(t / .6);
     drawMedal(m, w / 2, h * .3, 120, .7 + .3 * a);
     storyCtx.globalAlpha = a;
-    text(String(m.hit), w / 2, h * .5, '800 56px ' + SANS, '#e7ecf3', 'center');
+    const reveal = ease((t - 1.2) / .9);
+    if (reveal > 0) text(String(Math.round(m.hit * reveal)), w / 2, h * .5, '800 56px ' + SANS, '#e7ecf3', 'center');
     text('CORRECT PICKS', w / 2, h * .57, '700 12px ' + SANS, 'rgb(139,149,166)', 'center', 4);
     if (m.accuracy !== null) text(m.accuracy + '% accuracy', w / 2, h * .64, '600 15px ' + SANS, rgba(m.accent, .95), 'center');
     if (m.coinTier) text(m.coinTier.toUpperCase() + ' COIN', w / 2, h * .69, '700 12px ' + SANS, '#f5c542', 'center', 3);
