@@ -373,6 +373,7 @@ function renderViewer(data) {
   const navItems = [];
   const global = { hit: 0, miss: 0, pending: 0 };
   const globalNemesis = new Map();
+  const globalWins = new Map();
 
   for (const ev of data.events) {
     const resultsFile = findResultsFile(ev.event);
@@ -526,6 +527,8 @@ function renderViewer(data) {
       for (const m of allMatches) {
         const win = m.score1 > m.score2 ? m.team1 : m.team2;
         const lose = win === m.team1 ? m.team2 : m.team1;
+        const kw = canon(win);
+        globalWins.set(kw, (globalWins.get(kw) || 0) + 1);
         if (!isMine(lose) || isMine(win)) continue;
         const k = canon(win);
         const e = globalNemesis.get(k) || { name: win, n: 0, majors: new Set() };
@@ -831,6 +834,11 @@ function renderViewer(data) {
   const avgAcc = accs.length ? Math.round(accs.reduce((a, b) => a + b, 0) / accs.length) : null;
   for (const m of storyMajors) m.vsAvg = m.accuracy !== null && avgAcc !== null ? m.accuracy - avgAcc : null;
   const deciderTotal = storyMajors.reduce((n, m) => n + (m.decidersLost || 0), 0);
+  // homer index: teams you pick far more often than they actually win
+  const homer = teams
+    .filter((x) => x.picks >= 3 && globalWins.has(canon(x.name)))
+    .map((x) => ({ ...x, wins: globalWins.get(canon(x.name)), gap: x.picks - globalWins.get(canon(x.name)) }))
+    .sort((a, b) => b.gap - a.gap)[0];
 
   const careerSection = storyMajors.length
     ? `<section class="major plain career">
@@ -854,6 +862,7 @@ function renderViewer(data) {
             <div class="career-stat"><b>${perfectTotal}/${stageTotal}</b><span>perfect stages</span></div>
             ${cursed.length ? `<div class="career-stat"><b>${cursed.map((x) => htmlEscape(x.name)).join(', ')}</b><span>cursed graveyard · never right</span></div>` : ''}
             ${deciderTotal ? `<div class="career-stat"><b>${deciderTotal}</b><span>heartbreak index · decider losses</span></div>` : ''}
+            ${homer && homer.gap > 0 ? `<div class="career-stat"><b>${htmlEscape(homer.name)}</b><span>homer index · ${homer.picks} picks, ${homer.wins} wins</span></div>` : ''}
           </div>
           ${nemeses.length ? `<h3>Nemesis board</h3>
           <div class="nemesis-list">${nemeses
@@ -868,10 +877,12 @@ function renderViewer(data) {
   const storyJson = JSON.stringify({ majors: storyMajors, trivia }).replace(/</g, '\\u003c');
 
   const souvenirs = data.souvenirs
-    .map(
-      (s) =>
-        `<li><span class="sov-name">${htmlEscape(s.item)}</span><span class="sov-id">#${htmlEscape(s.itemId)}</span></li>`
-    )
+    .map((s) => {
+      const from = storyMajors.find((m) => s.item.toLowerCase().includes(String(m.city).toLowerCase()));
+      return `<li><span class="sov-name">${htmlEscape(s.item)}</span>${
+        from ? `<span class="sov-major">${htmlEscape(from.city)} ${from.year} · ${from.hit} correct</span>` : ''
+      }<span class="sov-id">#${htmlEscape(s.itemId)}</span></li>`;
+    })
     .join('');
 
   const souvenirSection = data.souvenirs.length
@@ -1267,6 +1278,7 @@ function renderViewer(data) {
     background: var(--panel2); font-size: 13px;
   }
   .sov-id { color: var(--faint); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .sov-major { color: var(--accent); font-size: 11px; margin-left: auto; white-space: nowrap; }
   .guide ol { padding-left: 20px; margin: 6px 0; }
   .guide li { margin: 8px 0; }
   code {
