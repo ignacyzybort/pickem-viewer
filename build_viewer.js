@@ -372,6 +372,7 @@ function renderViewer(data) {
   const storyMajors = [];
   const navItems = [];
   const global = { hit: 0, miss: 0, pending: 0 };
+  const globalNemesis = new Map();
 
   for (const ev of data.events) {
     const resultsFile = findResultsFile(ev.event);
@@ -492,6 +493,22 @@ function renderViewer(data) {
     const stageHits = stageData.map((s) => tally(s.picks).hit);
     const best = stageData.length ? stageData[stageHits.indexOf(Math.max(...stageHits))] : null;
 
+    // nemesis: teams that beat a team you picked (from real match lists)
+    if (allMatches) {
+      const myPicks = stageData.flatMap((s) => s.picks.map((p) => p.team));
+      const isMine = (team) => myPicks.some((p) => sameTeam(p, team));
+      for (const m of allMatches) {
+        const win = m.score1 > m.score2 ? m.team1 : m.team2;
+        const lose = win === m.team1 ? m.team2 : m.team1;
+        if (!isMine(lose) || isMine(win)) continue;
+        const k = canon(win);
+        const e = globalNemesis.get(k) || { name: win, n: 0, majors: new Set() };
+        e.n++;
+        e.majors.add(ev.event);
+        globalNemesis.set(k, e);
+      }
+    }
+
     // coin challenges (inferred): activate + per stage (place + 5 right) + playoffs (place + 2 QF + 1 SF + final)
     const isCs2Stage = stageGroups.length && stageGroups[0].picks.length === 10;
     const qfHits = poData.filter((p) => p.label.startsWith('QF') && p.status === 'hit').length;
@@ -595,6 +612,11 @@ function renderViewer(data) {
       : '';
 
     const quip = [
+      finalPick && finalPick.status !== 'unknown'
+        ? `<span class="quip">Champion call: ${htmlEscape(finalPick.team)} ${
+            finalPick.status === 'hit' ? '✔' : finalPick.status === 'pending' ? '…' : '✘'
+          }${po.final && finalPick.status === 'miss' ? ` · ${htmlEscape(po.final)} won` : ''}</span>`
+        : '',
       mostPicked && mostPicked.n > 3
         ? `<span class="quip">Most picked: ${htmlEscape(mostPicked.name)} ×${mostPicked.n}</span>`
         : '',
@@ -730,6 +752,57 @@ function renderViewer(data) {
   }
   const wastedTotal = storyMajors.reduce((n, m) => n + m.stages.reduce((k, s) => k + s.picks.filter((p) => p.status === 'wasted').length, 0), 0);
   if (wastedTotal) trivia.push(`Wasted picks (3-0 teams in advance slots): ${wastedTotal}`);
+
+  // --- career card --------------------------------------------------------
+  const teamAgg = new Map();
+  for (const m of storyMajors) {
+    const all = [...m.stages.flatMap((s) => s.picks), ...m.playoffs];
+    for (const p of all) {
+      const k = canon(p.team);
+      const e = teamAgg.get(k) || { name: p.team, picks: 0, hits: 0 };
+      e.picks++;
+      if (p.status === 'hit') e.hits++;
+      teamAgg.set(k, e);
+    }
+  }
+  const teams = [...teamAgg.values()];
+  const favorite = [...teams].sort((a, b) => b.picks - a.picks || b.hits - a.hits)[0];
+  const blind = teams.filter((x) => x.picks >= 3).sort((a, b) => a.hits / a.picks - b.hits / b.picks)[0];
+  const byAcc = storyMajors.filter((m) => m.accuracy !== null).sort((a, b) => b.accuracy - a.accuracy);
+  const bestMajor = byAcc[0];
+  const worstMajor = byAcc[byAcc.length - 1];
+  const nemeses = [...globalNemesis.values()].sort((a, b) => b.n - a.n).slice(0, 3);
+  const champFinals = storyMajors.map((m) => m.playoffs.find((p) => p.label === 'Final')).filter((p) => p && p.status !== 'pending');
+  const champHits = champFinals.filter((p) => p.status === 'hit').length;
+
+  const careerSection = storyMajors.length
+    ? `<section class="major plain career">
+        <header class="major-head">
+          <div class="major-info">
+            <div class="emblem shape-circle"><span class="emblem-inner shape-circle">★</span></div>
+            <div class="major-title">
+              <h2>Career card</h2>
+              <div class="major-meta"><span>${storyMajors.length} Majors</span><span class="sep">/</span><span>${global.hit} correct picks</span><span class="sep">/</span><span>${globalAccuracy}% accuracy</span></div>
+            </div>
+          </div>
+        </header>
+        <div class="major-body">
+          <div class="career-grid">
+            ${favorite ? `<div class="career-stat"><b>${htmlEscape(favorite.name)}</b><span>most picked · ×${favorite.picks}, ${favorite.hits} right</span></div>` : ''}
+            ${bestMajor ? `<div class="career-stat"><b>${bestMajor.accuracy}%</b><span>best Major · ${htmlEscape(bestMajor.city)} ${bestMajor.year}</span></div>` : ''}
+            ${worstMajor && worstMajor !== bestMajor ? `<div class="career-stat"><b>${worstMajor.accuracy}%</b><span>worst Major · ${htmlEscape(worstMajor.city)} ${worstMajor.year}</span></div>` : ''}
+            ${champFinals.length ? `<div class="career-stat"><b>${champHits}/${champFinals.length}</b><span>champion calls correct</span></div>` : ''}
+            ${blind ? `<div class="career-stat"><b>${htmlEscape(blind.name)}</b><span>blind spot · ${blind.hits}/${blind.picks} right</span></div>` : ''}
+          </div>
+          ${nemeses.length ? `<h3>Nemesis board</h3>
+          <div class="nemesis-list">${nemeses
+            .map(
+              (x, i) => `<div class="nemesis-row"><span class="rank">${i + 1}</span><b>${htmlEscape(x.name)}</b><span class="dim">beat your picks ${x.n}×</span></div>`
+            )
+            .join('')}</div>` : ''}
+        </div>
+      </section>`
+    : '';
 
   const storyJson = JSON.stringify({ majors: storyMajors, trivia }).replace(/</g, '\\u003c');
 
@@ -1112,6 +1185,17 @@ function renderViewer(data) {
   .board td { padding: 2px 10px 2px 0; }
   .board td:first-child { color: var(--dim); font-variant-numeric: tabular-nums; }
   .board td:last-child { color: var(--text); font-weight: 650; }
+  .career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .career-stat { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .career-stat b { display: block; font-size: 18px; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .career-stat span { color: var(--dim); font-size: 12px; }
+  .nemesis-list { display: grid; gap: 6px; margin-top: 6px; }
+  .nemesis-row {
+    display: flex; align-items: baseline; gap: 10px; background: var(--panel2);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 13px;
+  }
+  .nemesis-row .rank { color: var(--bad); font-weight: 800; width: 16px; }
+  .nemesis-row .dim { margin-left: auto; }
   .souvenirs {
     list-style: none; margin: 0; padding: 0; display: grid; gap: 8px;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -1208,6 +1292,7 @@ function renderViewer(data) {
 </header>
 ${nav}
 <main>
+${careerSection}
 ${majorSections.join('\n')}
 ${souvenirSection}
 <section class="major plain guide">
