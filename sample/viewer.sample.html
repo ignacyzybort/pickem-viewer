@@ -402,6 +402,35 @@
     body::before, .jump-nav, .controls, .dot { display: none; }
     .major { break-inside: avoid; box-shadow: none; border-color: #ccc; }
   }
+  .pass-replica { margin-top: 16px; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--panel2); }
+  .pass-replica summary { cursor: pointer; color: var(--dim); font-size: 13px; }
+  .replica {
+    margin-top: 14px; position: relative; padding: 16px 18px; border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+    background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 10%, var(--panel)), var(--panel));
+  }
+  .replica::before { content: ''; position: absolute; inset: 6px; border: 1px dashed color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 4px; pointer-events: none; }
+  .replica-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .replica-title { font: 500 13px Georgia, 'Times New Roman', serif; letter-spacing: .42em; text-transform: uppercase; }
+  .replica-major { color: var(--dim); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  .replica-org { margin-left: auto; color: var(--faint); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; }
+  .replica-stickers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .sticker {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 9px; border-radius: 5px; font-size: 11.5px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel2));
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+  }
+  .sticker i { font-style: normal; color: var(--faint); font-size: 10px; }
+  .replica-challenges { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px 16px; }
+  .replica-challenges li { display: flex; gap: 8px; align-items: baseline; font-size: 12px; color: var(--dim); }
+  .replica-challenges li span { width: 12px; color: var(--faint); }
+  .replica-challenges li.ok { color: var(--text); }
+  .replica-challenges li.ok span { color: var(--good); }
+  .replica-coin { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .replica-medal { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--coin-a, #ffe9a8), var(--coin-b, #b8860b) 72%); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25); }
+  .replica-tier { font-size: 11px; text-transform: capitalize; color: var(--dim); min-width: 70px; }
+  .replica-bar { flex: 1; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; min-width: 80px; }
+  .replica-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); }
   /* story mode */
   .story-btn {
     font: inherit; font-size: 12px; color: var(--text); background: var(--panel2);
@@ -752,6 +781,24 @@
           </div>
           <p class="record">Score = Pick'Em challenges completed (0–11, coin progress), inferred from the board values.</p>
         </details>
+        <details class="pass-replica">
+        <summary>Viewer pass replica <span class="dim">· museum mode</span></summary>
+        <div class="replica">
+          <div class="replica-head">
+            <span class="replica-title">Viewer Pass</span>
+            <span class="replica-major">Singapore 2026</span>
+            <span class="replica-org">PGL</span>
+          </div>
+          <div class="replica-stickers"><span class="sticker"><b>Natus Vincere</b><i>×4</i></span><span class="sticker"><b>Ninjas in Pyjamas</b><i>×3</i></span><span class="sticker"><b>100 Thieves</b><i>×3</i></span><span class="sticker"><b>FURIA</b><i>×3</i></span><span class="sticker"><b>Imperial</b><i>×2</i></span><span class="sticker"><b>9z</b><i>×2</i></span><span class="sticker"><b>G2</b><i>×2</i></span><span class="sticker"><b>FUT</b><i>×2</i></span><span class="sticker"><b>Legacy</b><i>×2</i></span><span class="sticker"><b>FlyQuest</b><i>×1</i></span><span class="sticker"><b>PVISION</b><i>×1</i></span><span class="sticker"><b>Liquid</b><i>×1</i></span><span class="sticker"><b>Wildcard</b><i>×1</i></span><span class="sticker"><b>GOSH</b><i>×1</i></span><span class="sticker"><b>M80</b><i>×1</i></span><span class="sticker"><b>Nemiga</b><i>×1</i></span><span class="sticker"><b>Astralis</b><i>×1</i></span><span class="sticker"><b>Lynn Vision</b><i>×1</i></span><span class="sticker"><b>Eternal Fire</b><i>×1</i></span><span class="sticker"><b>THE ONE</b><i>×1</i></span><span class="sticker"><b>Spirit</b><i>×1</i></span><span class="sticker"><b>BB Team</b><i>×1</i></span><span class="sticker"><b>Aurora</b><i>×1</i></span></div>
+          <ul class="replica-challenges"><li class="ok"><span>✔</span>Activate the coin</li><li class="ok"><span>✔</span>Stage 1 · 5 correct picks</li><li class="ok"><span>✔</span>Stage 2 · 5 correct picks</li><li class="ok"><span>✔</span>Stage 3 · 5 correct picks</li><li class="ok"><span>✔</span>Playoffs · place all picks</li><li class="ok"><span>✔</span>Playoffs · 2 quarterfinals</li><li class="ok"><span>✔</span>Playoffs · 1 semifinal</li><li class="ok"><span>✔</span>Playoffs · grand final</li></ul>
+          <div class="replica-coin">
+            <span class="replica-medal coin-diamond"></span>
+            <span class="replica-tier">diamond coin</span>
+            <span class="replica-bar"><i style="width:100%"></i></span>
+            <span class="dim">11/11</span>
+          </div>
+        </div>
+      </details>
       </div>
     </section>
 <section class="major pat-grid" id="major-iem_cologne_2026_cs2_major_championship" style="--accent:#38bdf8;--accent2:#4ade80">
@@ -1022,6 +1069,24 @@
           </div>
           <p class="record">Score = Pick'Em challenges completed (0–11, coin progress), inferred from the board values.</p>
         </details>
+        <details class="pass-replica">
+        <summary>Viewer pass replica <span class="dim">· museum mode</span></summary>
+        <div class="replica">
+          <div class="replica-head">
+            <span class="replica-title">Viewer Pass</span>
+            <span class="replica-major">Cologne 2026</span>
+            <span class="replica-org">IEM</span>
+          </div>
+          <div class="replica-stickers"><span class="sticker"><b>BBT</b><i>×3</i></span><span class="sticker"><b>B8</b><i>×3</i></span><span class="sticker"><b>FLC</b><i>×3</i></span><span class="sticker"><b>MIBR</b><i>×2</i></span><span class="sticker"><b>FQ</b><i>×2</i></span><span class="sticker"><b>FUT</b><i>×2</i></span><span class="sticker"><b>TS</b><i>×2</i></span><span class="sticker"><b>G2</b><i>×2</i></span><span class="sticker"><b>MNT</b><i>×2</i></span><span class="sticker"><b>PAIN</b><i>×2</i></span><span class="sticker"><b>9Z</b><i>×2</i></span><span class="sticker"><b>GL</b><i>×1</i></span><span class="sticker"><b>M80</b><i>×1</i></span><span class="sticker"><b>TYL</b><i>×1</i></span><span class="sticker"><b>GG</b><i>×1</i></span><span class="sticker"><b>SIN</b><i>×1</i></span><span class="sticker"><b>TL</b><i>×1</i></span><span class="sticker"><b>LEG</b><i>×1</i></span><span class="sticker"><b>BIG</b><i>×1</i></span><span class="sticker"><b>FUR</b><i>×1</i></span><span class="sticker"><b>NAVI</b><i>×1</i></span><span class="sticker"><b>PARI</b><i>×1</i></span><span class="sticker"><b>Aurora</b><i>×1</i></span></div>
+          <ul class="replica-challenges"><li class="ok"><span>✔</span>Activate the coin</li><li class="ok"><span>✔</span>Stage 1 · 5 correct picks</li><li class="ok"><span>✔</span>Stage 2 · 5 correct picks</li><li class="ok"><span>✔</span>Stage 3 · 5 correct picks</li><li class="ok"><span>✔</span>Playoffs · place all picks</li><li class="ok"><span>✔</span>Playoffs · 2 quarterfinals</li><li class="ok"><span>✔</span>Playoffs · 1 semifinal</li><li class=""><span>○</span>Playoffs · grand final</li></ul>
+          <div class="replica-coin">
+            <span class="replica-medal coin-gold"></span>
+            <span class="replica-tier">gold coin</span>
+            <span class="replica-bar"><i style="width:91%"></i></span>
+            <span class="dim">10/11</span>
+          </div>
+        </div>
+      </details>
       </div>
     </section>
 <section class="major pat-dots" id="major-starladder_budapest_2025_cs2_major_championship" style="--accent:#a855f7;--accent2:#22d3ee">
@@ -1292,6 +1357,24 @@
           </div>
           <p class="record">Score = Pick'Em challenges completed (0–11, coin progress), inferred from the board values.</p>
         </details>
+        <details class="pass-replica">
+        <summary>Viewer pass replica <span class="dim">· museum mode</span></summary>
+        <div class="replica">
+          <div class="replica-head">
+            <span class="replica-title">Viewer Pass</span>
+            <span class="replica-major">Budapest 2025</span>
+            <span class="replica-org">StarLadder</span>
+          </div>
+          <div class="replica-stickers"><span class="sticker"><b>FAZE</b><i>×5</i></span><span class="sticker"><b>IMP</b><i>×4</i></span><span class="sticker"><b>TS</b><i>×3</i></span><span class="sticker"><b>M80</b><i>×2</i></span><span class="sticker"><b>B8</b><i>×2</i></span><span class="sticker"><b>PARI</b><i>×2</i></span><span class="sticker"><b>NAVI</b><i>×2</i></span><span class="sticker"><b>TL</b><i>×2</i></span><span class="sticker"><b>3D</b><i>×2</i></span><span class="sticker"><b>FQ</b><i>×1</i></span><span class="sticker"><b>NIP</b><i>×1</i></span><span class="sticker"><b>LEG</b><i>×1</i></span><span class="sticker"><b>LV</b><i>×1</i></span><span class="sticker"><b>RA</b><i>×1</i></span><span class="sticker"><b>PUA</b><i>×1</i></span><span class="sticker"><b>AST</b><i>×1</i></span><span class="sticker"><b>MIBR</b><i>×1</i></span><span class="sticker"><b>FUR</b><i>×1</i></span><span class="sticker"><b>TM</b><i>×1</i></span><span class="sticker"><b>VIT</b><i>×1</i></span><span class="sticker"><b>FLC</b><i>×1</i></span><span class="sticker"><b>NRG</b><i>×1</i></span></div>
+          <ul class="replica-challenges"><li class="ok"><span>✔</span>Activate the coin</li><li class="ok"><span>✔</span>Stage 1 · 5 correct picks</li><li class="ok"><span>✔</span>Stage 2 · 5 correct picks</li><li class="ok"><span>✔</span>Stage 3 · 5 correct picks</li><li class="ok"><span>✔</span>Playoffs · place all picks</li><li class="ok"><span>✔</span>Playoffs · 2 quarterfinals</li><li class="ok"><span>✔</span>Playoffs · 1 semifinal</li><li class=""><span>○</span>Playoffs · grand final</li></ul>
+          <div class="replica-coin">
+            <span class="replica-medal coin-gold"></span>
+            <span class="replica-tier">gold coin</span>
+            <span class="replica-bar"><i style="width:91%"></i></span>
+            <span class="dim">10/11</span>
+          </div>
+        </div>
+      </details>
       </div>
     </section>
 <section class="major pat-rings" id="major-pgl_2021_stockholm_cs_go_major_championship" style="--accent:#f59e0b;--accent2:#60a5fa">
@@ -1443,6 +1526,24 @@
               </div>
         </div></div>
         
+        <details class="pass-replica">
+        <summary>Viewer pass replica <span class="dim">· museum mode</span></summary>
+        <div class="replica">
+          <div class="replica-head">
+            <span class="replica-title">Viewer Pass</span>
+            <span class="replica-major">Stockholm 2021</span>
+            <span class="replica-org">PGL</span>
+          </div>
+          <div class="replica-stickers"><span class="sticker"><b>Heroic</b><i>×3</i></span><span class="sticker"><b>paiN Gaming</b><i>×2</i></span><span class="sticker"><b>G2 Esports</b><i>×2</i></span><span class="sticker"><b>FaZe Clan</b><i>×1</i></span><span class="sticker"><b>Virtus.pro</b><i>×1</i></span><span class="sticker"><b>Astralis</b><i>×1</i></span><span class="sticker"><b>ENCE</b><i>×1</i></span><span class="sticker"><b>Copenhagen Flames</b><i>×1</i></span><span class="sticker"><b>Renegades</b><i>×1</i></span><span class="sticker"><b>Entropiq</b><i>×1</i></span><span class="sticker"><b>GODSENT</b><i>×1</i></span><span class="sticker"><b>TYLOO</b><i>×1</i></span></div>
+          <p class="record">Challenge data is not available for this event.</p>
+          <div class="replica-coin">
+            <span class="replica-medal coin-bronze"></span>
+            <span class="replica-tier">coin unknown</span>
+            <span class="replica-bar"><i style="width:0%"></i></span>
+            <span class="dim"></span>
+          </div>
+        </div>
+      </details>
       </div>
     </section>
 

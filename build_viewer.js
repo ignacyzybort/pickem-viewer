@@ -676,6 +676,50 @@ function renderViewer(data) {
     const boardFinal = board.length ? board[board.length - 1].score : null;
     const coinScore = Math.max(boardFinal ?? 0, challenges ?? 0);
     const coinTier = coinScore ? coinTierFor(coinScore) : null;
+
+    // viewer pass replica (museum mode)
+    const stickerTeams = new Map();
+    for (const p of allPicks) {
+      const k = canon(p.team);
+      const e = stickerTeams.get(k) || { name: p.team, n: 0 };
+      e.n++;
+      stickerTeams.set(k, e);
+    }
+    const stickers = [...stickerTeams.values()]
+      .sort((a, b) => b.n - a.n)
+      .map((x) => `<span class="sticker"><b>${htmlEscape(x.name)}</b><i>×${x.n}</i></span>`)
+      .join('');
+    const chRows =
+      challenges === null
+        ? ''
+        : [
+            ['Activate the coin', true],
+            ...stageData.map((s, i) => [`Stage ${i + 1} · 5 correct picks`, tally(s.picks).hit >= 5]),
+            ['Playoffs · place all picks', poData.length > 0],
+            ['Playoffs · 2 quarterfinals', qfHits >= 2],
+            ['Playoffs · 1 semifinal', sfHits >= 1],
+            ['Playoffs · grand final', finalHit],
+          ]
+            .map(([label, ok]) => `<li class="${ok ? 'ok' : ''}"><span>${ok ? '✔' : '○'}</span>${label}</li>`)
+            .join('');
+    const passReplica = `<details class="pass-replica">
+        <summary>Viewer pass replica <span class="dim">· museum mode</span></summary>
+        <div class="replica">
+          <div class="replica-head">
+            <span class="replica-title">Viewer Pass</span>
+            <span class="replica-major">${htmlEscape(city)} ${year}</span>
+            <span class="replica-org">${htmlEscape(theme.org || '')}</span>
+          </div>
+          <div class="replica-stickers">${stickers}</div>
+          ${chRows ? `<ul class="replica-challenges">${chRows}</ul>` : '<p class="record">Challenge data is not available for this event.</p>'}
+          <div class="replica-coin">
+            <span class="replica-medal coin-${coinTier || 'bronze'}"></span>
+            <span class="replica-tier">${coinTier ? coinTier + ' coin' : 'coin unknown'}</span>
+            <span class="replica-bar"><i style="width:${challenges !== null ? Math.round((100 * challenges) / 11) : 0}%"></i></span>
+            <span class="dim">${challenges !== null ? challenges + '/11' : ''}</span>
+          </div>
+        </div>
+      </details>`;
     navItems.push({ id: majorId, label: navLabel, color: theme.accent, shape });
 
     // story-mode data: everything the animated story needs, per Major
@@ -754,6 +798,7 @@ function renderViewer(data) {
         <div class="stages">${stageCards.join('\n')}</div>
         ${poData.length ? `<h3>Playoffs</h3>${bracket}` : ''}
         ${boardHtml}
+        ${passReplica}
       </div>
     </section>`);
   }
@@ -1310,6 +1355,35 @@ function renderViewer(data) {
     body::before, .jump-nav, .controls, .dot { display: none; }
     .major { break-inside: avoid; box-shadow: none; border-color: #ccc; }
   }
+  .pass-replica { margin-top: 16px; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; background: var(--panel2); }
+  .pass-replica summary { cursor: pointer; color: var(--dim); font-size: 13px; }
+  .replica {
+    margin-top: 14px; position: relative; padding: 16px 18px; border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+    background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 10%, var(--panel)), var(--panel));
+  }
+  .replica::before { content: ''; position: absolute; inset: 6px; border: 1px dashed color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 4px; pointer-events: none; }
+  .replica-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .replica-title { font: 500 13px Georgia, 'Times New Roman', serif; letter-spacing: .42em; text-transform: uppercase; }
+  .replica-major { color: var(--dim); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  .replica-org { margin-left: auto; color: var(--faint); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; }
+  .replica-stickers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .sticker {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 9px; border-radius: 5px; font-size: 11.5px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel2));
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+  }
+  .sticker i { font-style: normal; color: var(--faint); font-size: 10px; }
+  .replica-challenges { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px 16px; }
+  .replica-challenges li { display: flex; gap: 8px; align-items: baseline; font-size: 12px; color: var(--dim); }
+  .replica-challenges li span { width: 12px; color: var(--faint); }
+  .replica-challenges li.ok { color: var(--text); }
+  .replica-challenges li.ok span { color: var(--good); }
+  .replica-coin { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .replica-medal { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--coin-a, #ffe9a8), var(--coin-b, #b8860b) 72%); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25); }
+  .replica-tier { font-size: 11px; text-transform: capitalize; color: var(--dim); min-width: 70px; }
+  .replica-bar { flex: 1; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; min-width: 80px; }
+  .replica-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); }
   /* story mode */
   .story-btn {
     font: inherit; font-size: 12px; color: var(--text); background: var(--panel2);
