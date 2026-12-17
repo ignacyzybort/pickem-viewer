@@ -285,6 +285,48 @@ function renderViewer(data) {
     </svg>`;
   }
 
+  // Deterministic PRNG (for the simulated "field" of pickers).
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0;
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function sample(pool, k, rand) {
+    const a = pool.slice();
+    const out = [];
+    for (let i = 0; i < k && a.length; i++) out.push(a.splice(Math.floor(rand() * a.length), 1)[0]);
+    return out;
+  }
+
+  // Compare the user's stage score with a field of random pickers using the
+  // same slot structure (2x 3-0, 6x advance, 2x 0-3) and the same team pool.
+  function fieldForStage(bucket, n30, nAdv, n03, userHits) {
+    const pool = [...bucket.threeZero, ...bucket.advance, ...bucket.zeroThree];
+    const rand = mulberry32(0x5eed + n30 * 13 + nAdv * 7 + n03);
+    const N = 3000;
+    let sum = 0;
+    let below = 0;
+    for (let i = 0; i < N; i++) {
+      const p30 = sample(pool, n30, rand);
+      let rest = pool.filter((t) => !p30.includes(t));
+      const pAdv = sample(rest, nAdv, rand);
+      rest = rest.filter((t) => !pAdv.includes(t));
+      const p03 = sample(rest, n03, rand);
+      let hits = 0;
+      for (const t of p30) if (bucket.threeZero.includes(t)) hits++;
+      for (const t of pAdv) if (bucket.advance.includes(t)) hits++;
+      for (const t of p03) if (bucket.zeroThree.includes(t)) hits++;
+      sum += hits;
+      if (hits < userHits) below++;
+    }
+    return { avg: Math.round((sum / N) * 10) / 10, pct: Math.round((100 * below) / N), perfect: n30 + nAdv + n03 };
+  }
+
   // --- build one major ------------------------------------------------------
   const majorSections = [];
   const storyMajors = [];
@@ -312,6 +354,10 @@ function renderViewer(data) {
           ? resStage.section
           : `Stage ${i + 1}`;
       const pointsPerPick = lg ? lg.group.points_per_pick : 1;
+      const isCs2Stage = g.picks.length === 10;
+      const n30 = isCs2Stage ? 2 : 1;
+      const nAdv = isCs2Stage ? 6 : 7;
+      const n03 = isCs2Stage ? 2 : 1;
 
       const picks = g.picks
         .map((p) => ({ ...p }))
@@ -324,7 +370,16 @@ function renderViewer(data) {
           return { ...p, kind, status: judge(p.team, bucket, kind) };
         });
 
-      return { groupId: g.groupId, name, submitted: g.picks[0].submitted, picks, bucket, pointsPerPick };
+      return {
+        groupId: g.groupId,
+        name,
+        submitted: g.picks[0].submitted,
+        picks,
+        bucket,
+        pointsPerPick,
+        hits: picks.filter((p) => p.status === 'hit').length,
+        field: bucket ? fieldForStage(bucket, n30, nAdv, n03, picks.filter((p) => p.status === 'hit').length) : null,
+      };
     });
 
     // playoffs
@@ -340,6 +395,39 @@ function renderViewer(data) {
         status = po.final === null ? 'pending' : po.final ? (sameTeam(po.final, team) ? 'hit' : 'miss') : 'unknown';
       return { label, points, team, status };
     });
+
+    // story "moments": short narrative beats between chapters
+    const moment = [];
+    const wastedPick = stageData.map((s, i) => [s, i]).find(([s]) => s.picks.some((p) => p.status === 'wasted'));
+    if (wastedPick) {
+      const [s, i] = wastedPick;
+      const p = s.picks.find((x) => x.status === 'wasted');
+      moment.push({ afterStage: i, label: 'WASTED PICK', text: `You picked ${p.team} to advance. They went 3-0 - undefeated teams score nothing in an advance slot.`, sub: s.name });
+    }
+    const boldPick = stageData.map((s, i) => [s, i]).find(([s]) => s.picks.some((p) => p.kind === '0-3' && p.status === 'hit'));
+    if (boldPick) {
+      const [s, i] = boldPick;
+      const p = s.picks.find((x) => x.kind === '0-3' && x.status === 'hit');
+      moment.push({ afterStage: i, label: 'BOLD CALL', text: `You called ${p.team} to go 0-3. They did exactly that.`, sub: s.name });
+    }
+    const painPick = stageData.map((s, i) => [s, i]).find(([s]) => s.bucket && s.picks.some((p) => p.kind === 'advance' && s.bucket.zeroThree.some((x) => sameTeam(x, p.team))));
+    if (painPick) {
+      const [s, i] = painPick;
+      const p = s.picks.find((x) => x.kind === 'advance' && s.bucket.zeroThree.some((y) => sameTeam(y, x.team)));
+      moment.push({ afterStage: i, label: 'THE PAINFUL MISS', text: `You backed ${p.team} to advance. They went 0-3.`, sub: s.name });
+    }
+    const finalPick = poData.find((p) => p.label === 'Final');
+    if (finalPick && finalPick.status === 'hit') {
+      moment.push({ afterStage: null, label: 'CHAMPION CALL', text: `You picked ${finalPick.team} to win it all. They did.` });
+    } else if (finalPick && finalPick.status === 'miss') {
+      moment.push({ afterStage: null, label: 'THE ONE THAT GOT AWAY', text: `You had ${finalPick.team} lifting the trophy.` });
+    }
+    const moments = moment.slice(0, 3);
+    const fieldTotal = {
+      you: stageData.reduce((n, s) => n + s.hits, 0),
+      avg: Math.round(stageData.reduce((n, s) => n + (s.field ? s.field.avg : 0), 0) * 10) / 10,
+      perfect: stageData.reduce((n, s) => n + (s.field ? s.field.perfect : s.picks.length), 0),
+    };
 
     // stats
     const allPicks = [...stageData.flatMap((s) => s.picks), ...poData];
@@ -508,8 +596,11 @@ function renderViewer(data) {
         name: s.name,
         date: s.submitted.replace(' GMT', ' UTC').slice(0, 10),
         picks: s.picks.map((p) => ({ team: p.team, kind: p.kind, status: p.status })),
+        field: s.field,
       })),
       playoffs: poData.map((p) => ({ label: p.label, team: p.team, status: p.status })),
+      moments,
+      fieldTotal,
     });
     const storyIndex = storyMajors.length - 1;
 
@@ -564,7 +655,40 @@ function renderViewer(data) {
 
   const globalDecided = global.hit + global.miss;
   const globalAccuracy = globalDecided ? Math.round((100 * global.hit) / globalDecided) : 0;
-  const storyJson = JSON.stringify(storyMajors).replace(/</g, '\\u003c');
+
+  // --- cross-Major trivia for the story epilogue ---------------------------
+  const trivia = [];
+  const teamCount = new Map();
+  for (const m of storyMajors) {
+    for (const s of m.stages) {
+      for (const p of s.picks) {
+        const k = canon(p.team);
+        const e = teamCount.get(k) || { name: p.team, n: 0 };
+        e.n++;
+        teamCount.set(k, e);
+      }
+    }
+  }
+  const topTeam = [...teamCount.values()].sort((a, b) => b.n - a.n)[0];
+  if (topTeam && topTeam.n > 1) trivia.push(`Most picked team: ${topTeam.name} ×${topTeam.n}`);
+
+  const finals = storyMajors.map((m) => m.playoffs.find((p) => p.label === 'Final')).filter((p) => p && p.status !== 'pending');
+  if (finals.length) {
+    const champHits = finals.filter((p) => p.status === 'hit').length;
+    trivia.push(`You called the champion ${champHits} of ${finals.length} times`);
+  }
+  for (const m of storyMajors) {
+    if (m.playoffs.length && m.playoffs.every((p) => p.status === 'hit')) trivia.push(`Perfect playoff bracket: ${m.city} ${m.year}`);
+  }
+  const withAcc = storyMajors.filter((m) => m.accuracy !== null);
+  if (withAcc.length > 1) {
+    const bestM = [...withAcc].sort((a, b) => b.accuracy - a.accuracy)[0];
+    trivia.push(`Best Major: ${bestM.city} ${bestM.year} - ${bestM.accuracy}% accuracy`);
+  }
+  const wastedTotal = storyMajors.reduce((n, m) => n + m.stages.reduce((k, s) => k + s.picks.filter((p) => p.status === 'wasted').length, 0), 0);
+  if (wastedTotal) trivia.push(`Wasted picks (3-0 teams in advance slots): ${wastedTotal}`);
+
+  const storyJson = JSON.stringify({ majors: storyMajors, trivia }).replace(/</g, '\\u003c');
 
   const souvenirs = data.souvenirs
     .map(
@@ -1093,7 +1217,9 @@ ${souvenirSection}
   document.getElementById('theme').addEventListener('click', () => document.body.classList.toggle('light'));
 
   // ---- story mode -------------------------------------------------------
-  const storyData = JSON.parse(document.getElementById('story-data').textContent);
+  const storyDoc = JSON.parse(document.getElementById('story-data').textContent);
+  const storyData = storyDoc.majors || [];
+  const storyTrivia = storyDoc.trivia || [];
   const storyEl = document.getElementById('story');
   const storyCanvas = document.getElementById('story-canvas');
   const storyCtx = storyCanvas.getContext('2d');
@@ -1180,10 +1306,36 @@ ${souvenirSection}
 
   function buildScenes(m) {
     const list = [{ kind: 'title', dur: 3 }];
-    m.stages.forEach((s) => list.push({ kind: 'stage', data: s, dur: 2.2 + s.picks.length * .26 + 1 }));
-    if (m.playoffs.length) list.push({ kind: 'playoffs', data: m.playoffs, dur: 2 + m.playoffs.length * .32 + 1 });
-    list.push({ kind: 'summary', dur: 3.6 });
+    m.stages.forEach((s, i) => {
+      list.push({ kind: 'stage', data: s, dur: 2.8 + s.picks.length * .26 + 1.6 });
+      (m.moments || []).filter((mo) => mo.afterStage === i).forEach((mo) => list.push({ kind: 'moment', data: mo, dur: 3.6 }));
+    });
+    if (m.playoffs.length) {
+      list.push({ kind: 'playoffs', data: m.playoffs, dur: 2 + m.playoffs.length * .32 + 1.2 });
+      (m.moments || []).filter((mo) => mo.afterStage === null || mo.afterStage === undefined).forEach((mo) => list.push({ kind: 'moment', data: mo, dur: 3.6 }));
+    }
+    list.push({ kind: 'summary', dur: 3.8 });
+    if (sMajor === storyData.length - 1 && storyTrivia.length) list.push({ kind: 'epilogue', dur: 4.5 });
     return list;
+  }
+
+  function wrapText(str, x, y, maxW, lineH, font, color, align) {
+    storyCtx.font = font;
+    storyCtx.fillStyle = color;
+    storyCtx.textAlign = align || 'center';
+    storyCtx.textBaseline = 'middle';
+    const words = String(str).split(' ');
+    let lineStr = '';
+    const lines = [];
+    for (const word of words) {
+      const test = lineStr ? lineStr + ' ' + word : word;
+      if (storyCtx.measureText(test).width > maxW && lineStr) {
+        lines.push(lineStr);
+        lineStr = word;
+      } else lineStr = test;
+    }
+    if (lineStr) lines.push(lineStr);
+    lines.forEach((l, i) => storyCtx.fillText(l, x, y + i * lineH));
   }
 
   function drawBg(m) {
@@ -1301,7 +1453,31 @@ ${souvenirSection}
     });
 
     storyCtx.globalAlpha = ease((t - 1.6) / .5);
-    text(Math.round(correct) + ' / ' + n + ' correct', w / 2, h * .9, '700 18px ' + SANS, '#e7ecf3', 'center');
+    text(Math.round(correct) + ' / ' + n + ' correct', w / 2, h * .785, '700 18px ' + SANS, '#e7ecf3', 'center');
+
+    // you vs the field vs perfect
+    const f = stage.field;
+    if (f && t > 2.4) {
+      const a2 = ease((t - 2.4) / .5);
+      storyCtx.globalAlpha = a2;
+      const rows = [
+        ['YOU', stage.picks.filter((p) => p.status === 'hit').length, m.accent, f.pct !== null ? 'beat ' + f.pct + '%' : ''],
+        ['FIELD', f.avg, 'rgba(255,255,255,.34)', 'random picks'],
+        ['PERFECT', f.perfect, 'rgba(139,149,166,.4)', ''],
+      ];
+      const barW = Math.min(340, w * .34);
+      const x = w / 2 - barW / 2 - 20;
+      const y0 = h * .85;
+      rows.forEach((r, i) => {
+        const y = y0 + i * 17;
+        roundRect(x, y, Math.max(4, barW * (r[1] / f.perfect)), 8, 4);
+        storyCtx.fillStyle = r[2];
+        storyCtx.fill();
+        text(r[0], x - 12, y + 4, '700 9px ' + SANS, 'rgb(139,149,166)', 'right', 1);
+        const val = Math.round(r[1] * 10) / 10;
+        text(String(val) + (r[3] ? '  ·  ' + r[3] : ''), x + barW + 12, y + 4, '500 10px ' + SANS, 'rgb(139,149,166)', 'left');
+      });
+    }
   }
 
   function drawPlayoffs(m, picks, t) {
@@ -1336,6 +1512,30 @@ ${souvenirSection}
     });
   }
 
+  function drawMoment(m, mo, t) {
+    const w = W(), h = H();
+    const a = ease(t / .6);
+    storyCtx.globalAlpha = a;
+    drawMedal(m, w / 2, h * .26, 78, .7 + .3 * a);
+    text(mo.label, w / 2, h * .43, '800 12px ' + SANS, rgba(m.accent, .95), 'center', 5);
+    wrapText(mo.text, w / 2, h * .55, Math.min(620, w * .72), 32, '600 22px ' + SANS, '#e7ecf3', 'center');
+    if (mo.sub) text(mo.sub.toUpperCase(), w / 2, h * .7, '600 10px ' + SANS, 'rgb(139,149,166)', 'center', 3);
+  }
+
+  function drawEpilogue(m, t) {
+    const w = W(), h = H();
+    storyCtx.globalAlpha = ease(t / .6);
+    text('ACROSS YOUR MAJORS', w / 2, h * .16, '800 12px ' + SANS, 'rgb(139,149,166)', 'center', 5);
+    storyTrivia.forEach((line, i) => {
+      const la = ease((t - .4 - i * .35) / .5);
+      if (la <= 0) return;
+      storyCtx.globalAlpha = la;
+      text(line, w / 2, h * .3 + i * h * .1, '600 17px ' + SANS, '#dbe4ef', 'center');
+    });
+    storyCtx.globalAlpha = ease((t - 2.4) / .5);
+    text('THE END', w / 2, h * .9, '700 12px ' + SANS, 'rgb(90,100,116)', 'center', 4);
+  }
+
   function drawSummary(m, t) {
     const w = W(), h = H();
     const a = ease(t / .6);
@@ -1344,9 +1544,13 @@ ${souvenirSection}
     text(String(m.hit), w / 2, h * .5, '800 56px ' + SANS, '#e7ecf3', 'center');
     text('CORRECT PICKS', w / 2, h * .57, '700 12px ' + SANS, 'rgb(139,149,166)', 'center', 4);
     if (m.accuracy !== null) text(m.accuracy + '% accuracy', w / 2, h * .64, '600 15px ' + SANS, rgba(m.accent, .95), 'center');
-    if (m.coinTier) text(m.coinTier.toUpperCase() + ' COIN', w / 2, h * .7, '700 12px ' + SANS, '#f5c542', 'center', 3);
+    if (m.coinTier) text(m.coinTier.toUpperCase() + ' COIN', w / 2, h * .69, '700 12px ' + SANS, '#f5c542', 'center', 3);
+    if (m.fieldTotal) {
+      text('SWISS STAGES · YOU ' + m.fieldTotal.you + ' · FIELD ' + m.fieldTotal.avg + ' · PERFECT ' + m.fieldTotal.perfect, w / 2, h * .75, '600 11px ' + SANS, 'rgb(139,149,166)', 'center', 1);
+    }
     const next = storyData[sMajor + 1];
-    text(next ? 'NEXT ▸ ' + next.city + ' ' + next.year : 'THE END', w / 2, h * .82, '600 12px ' + SANS, 'rgb(90,100,116)', 'center', 3);
+    if (next) text('NEXT ▸ ' + next.city + ' ' + next.year, w / 2, h * .84, '600 12px ' + SANS, 'rgb(90,100,116)', 'center', 3);
+    else if (!storyTrivia.length) text('THE END', w / 2, h * .84, '600 12px ' + SANS, 'rgb(90,100,116)', 'center', 3);
   }
 
   function draw() {
@@ -1358,6 +1562,8 @@ ${souvenirSection}
     if (sc.kind === 'title') drawTitle(m, sT);
     else if (sc.kind === 'stage') drawStage(m, sc.data, sT);
     else if (sc.kind === 'playoffs') drawPlayoffs(m, sc.data, sT);
+    else if (sc.kind === 'moment') drawMoment(m, sc.data, sT);
+    else if (sc.kind === 'epilogue') drawEpilogue(m, sT);
     else drawSummary(m, sT);
     storyCtx.globalAlpha = 1;
     const total = sScenes.reduce((n, s) => n + s.dur, 0);

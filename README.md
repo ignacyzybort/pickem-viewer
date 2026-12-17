@@ -9,7 +9,7 @@ board snapshots and souvenirs.
 - Every Major renders as its own viewer-pass ticket: accent colors, emblem silhouette
   (hex, diamond, shield...), ticket pattern, souvenir coin
   (bronze/silver/gold/diamond when known), organizer tag and year watermark
-- Animated story mode: a full-screen canvas story per Major (your picks vs what happened, stage by stage) with one-click video export (WebM/MP4)
+- Animated story mode: a full-screen canvas story per Major - stage-by-stage reveals, story "moments" (the wasted pick, the bold call, the one that got away), you vs a simulated field vs perfect, a cross-Major epilogue, and one-click video export (WebM/MP4)
 - Self-contained HTML output: dark/light theme, "only misses" filter,
   animated stage bars, playoff brackets and board-score sparklines
 - Scores picks against real Major standings: 3-0, advance (only 3-1/3-2 count),
